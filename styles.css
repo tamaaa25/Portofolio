@@ -42,38 +42,44 @@ body {
 }
 
 /* ==========================================================================
-   Floating Pill Navbar + Peeking Avatar + Sliding Active Indicator
+   Ultra-Clear Transparent Glass Pill Navbar + Sliding Active Indicator
    ========================================================================== */
 .nav-pill {
-  background: rgba(12, 18, 34, 0.72);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
   border: 1px solid rgba(255, 255, 255, 0.14);
-  box-shadow: 0 14px 36px -8px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.1);
-  transition: background-color 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+  box-shadow:
+    0 12px 32px -8px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  transition: background-color 0.45s ease, border-color 0.45s ease, box-shadow 0.45s ease;
 }
 
 .nav-pill.nav-light {
-  background: rgba(255, 255, 255, 0.85);
-  border-color: rgba(15, 23, 42, 0.1);
-  box-shadow: 0 14px 34px -10px rgba(15, 23, 42, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  background: rgba(255, 255, 255, 0.38);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  box-shadow:
+    0 12px 30px -10px rgba(15, 23, 42, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
 }
 
 .nav-indicator {
   position: absolute;
-  top: 6px;
-  bottom: 6px;
+  top: 7px;
+  bottom: 7px;
   left: 0;
   border-radius: 9999px;
   background: #2563eb;
-  box-shadow: 0 4px 16px rgba(37, 99, 235, 0.48);
-  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), width 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow: 0 4px 16px rgba(37, 99, 235, 0.45);
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), width 0.42s cubic-bezier(0.22, 1, 0.36, 1);
   z-index: 1;
   pointer-events: none;
 }
 
 .nav-link {
-  color: #cbd5e1;
+  color: rgba(241, 245, 249, 0.88);
   transition: color 0.25s ease;
 }
 
@@ -86,7 +92,7 @@ body {
 }
 
 .nav-pill.nav-light .nav-link {
-  color: #475569;
+  color: #334155;
 }
 
 .nav-pill.nav-light .nav-link:hover {
@@ -98,7 +104,7 @@ body {
 }
 
 .lang-toggle {
-  border-left: 1px solid rgba(255, 255, 255, 0.15);
+  border-left: 1px solid rgba(255, 255, 255, 0.14);
 }
 
 .nav-pill.nav-light .lang-toggle {
@@ -107,7 +113,7 @@ body {
 
 .nav-pill.nav-light #lang-toggle-btn {
   color: #1e293b;
-  background: rgba(15, 23, 42, 0.08);
+  background: rgba(15, 23, 42, 0.06);
 }
 
 .nav-pill.nav-light #lang-toggle-btn:hover {
@@ -116,40 +122,26 @@ body {
 }
 
 /* ==========================================================================
-   Animated Cute White Mascot Above Floating Pill Navbar
+   Animated Cute Minimalist White Mascot Above Navbar
    ========================================================================== */
 .nav-mascot {
   position: absolute;
-  top: -36px;
+  top: -33px;
   left: 0;
   z-index: 20;
-  transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: transform;
 }
 
 .mascot-float {
-  animation: mascotBob 3.6s ease-in-out infinite;
-  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.32));
+  animation: mascotBob 3.4s ease-in-out infinite;
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.28));
 }
 
 .mascot-eye {
   transform-box: fill-box;
   transform-origin: center;
-  animation: mascotBlink 5.2s ease-in-out infinite;
-}
-
-.mascot-hand {
-  transform-box: fill-box;
-  transform-origin: 4px 4px;
-  animation: mascotPoint 4.4s ease-in-out infinite;
-}
-
-.nav-mascot.point-left .mascot-hand {
-  animation: mascotPointLeft 4.4s ease-in-out infinite;
-}
-
-.nav-mascot.point-right .mascot-hand {
-  animation: mascotPointRight 4.4s ease-in-out infinite;
+  animation: mascotBlink 5s ease-in-out infinite;
 }
 
 @keyframes mascotBob {
@@ -157,7 +149,7 @@ body {
     transform: translateY(0px);
   }
   50% {
-    transform: translateY(-4px);
+    transform: translateY(-3.5px);
   }
 }
 
@@ -167,42 +159,6 @@ body {
   }
   46%, 96% {
     transform: scaleY(0.12);
-  }
-}
-
-@keyframes mascotPoint {
-  0%, 55%, 100% {
-    transform: translate(46px, 31px) rotate(0deg) translateY(0px);
-  }
-  65%, 80% {
-    transform: translate(46px, 31px) rotate(12deg) translateY(3.5px);
-  }
-  72% {
-    transform: translate(46px, 31px) rotate(16deg) translateY(5px);
-  }
-}
-
-@keyframes mascotPointLeft {
-  0%, 55%, 100% {
-    transform: translate(46px, 31px) rotate(10deg) translateY(0px);
-  }
-  65%, 80% {
-    transform: translate(46px, 31px) rotate(26deg) translateY(3.5px);
-  }
-  72% {
-    transform: translate(46px, 31px) rotate(32deg) translateY(5px);
-  }
-}
-
-@keyframes mascotPointRight {
-  0%, 55%, 100% {
-    transform: translate(46px, 31px) rotate(-8deg) translateY(0px);
-  }
-  65%, 80% {
-    transform: translate(46px, 31px) rotate(-20deg) translateY(3.5px);
-  }
-  72% {
-    transform: translate(46px, 31px) rotate(-26deg) translateY(5px);
   }
 }
 
@@ -232,8 +188,8 @@ body {
   width: 85%;
   height: 75%;
   border-radius: 9999px;
-  background: radial-gradient(circle, rgba(37, 99, 235, 0.28) 0%, rgba(56, 189, 248, 0.08) 45%, transparent 72%);
-  filter: blur(28px);
+  background: radial-gradient(circle, rgba(37, 99, 235, 0.24) 0%, rgba(56, 189, 248, 0.06) 45%, transparent 72%);
+  filter: blur(32px);
   z-index: 0;
   pointer-events: none;
 }
@@ -241,8 +197,8 @@ body {
 .hero-portrait-wrap {
   position: relative;
   z-index: 1;
-  -webkit-mask-image: linear-gradient(to bottom, black 72%, transparent 100%);
-  mask-image: linear-gradient(to bottom, black 72%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, black 74%, transparent 100%);
+  mask-image: linear-gradient(to bottom, black 74%, transparent 100%);
 }
 
 .hero-cta:hover {
@@ -260,23 +216,7 @@ body {
 }
 
 /* ==========================================================================
-   Bento Cards & Timeline Items (Dark & Light Glassmorphism)
-   ========================================================================== */
-.bento-card-dark {
-  background: rgba(13, 20, 36, 0.62);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow: 0 22px 44px -16px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease;
-}
-
-.bento-card-dark:hover {
-  border-color: rgba(96, 165, 250, 0.3);
-}
-
-/* ==========================================================================
-   Education Vertical Timeline & Skills List (Reference Screenshot Match)
+   Education Vertical Timeline & Skills List
    ========================================================================== */
 .ref-timeline::before {
   content: '';
@@ -323,7 +263,7 @@ body {
 }
 
 .ref-pill-badge {
-  padding: 3px 11px;
+  padding: 4px 12px;
   border-radius: 9999px;
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.1);
@@ -333,7 +273,7 @@ body {
 }
 
 .ref-tag-pill {
-  padding: 2px 9px;
+  padding: 2px 10px;
   border-radius: 9999px;
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(255, 255, 255, 0.1);
@@ -402,13 +342,22 @@ body {
 }
 
 /* ==========================================================================
-   Interactive 3D Glassy Layered Folders (Taller + Deeper Glassmorphism)
+   Interactive 3D Glassy Layered Folders (Proporsional Besar Seperti Referensi)
    ========================================================================== */
+.folder-item-shell {
+  position: relative;
+  z-index: 10;
+}
+
+.folder-item-shell.has-menu-open {
+  z-index: 60;
+}
+
 .folder-3d {
   position: relative;
-  height: 236px;
+  height: 295px;
   cursor: pointer;
-  perspective: 1000px;
+  perspective: 1100px;
   transform-style: preserve-3d;
   transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
   transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
@@ -416,7 +365,7 @@ body {
 
 .folder-3d:hover,
 .folder-3d.is-open,
-.folder-3d.menu-open {
+.folder-item-shell.has-menu-open .folder-3d {
   transform: translateY(-8px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
 }
 
@@ -424,37 +373,40 @@ body {
   position: absolute;
   top: 0;
   left: 0;
-  width: 42%;
-  height: 28px;
-  border-radius: 15px 15px 0 0;
-  background: linear-gradient(180deg, rgba(56, 72, 102, 0.72) 0%, rgba(30, 41, 64, 0.8) 100%);
+  width: 44%;
+  height: 34px;
+  border-radius: 18px 22px 0 0;
+  background: linear-gradient(180deg, rgba(48, 56, 72, 0.65) 0%, rgba(28, 34, 48, 0.72) 100%);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.15);
   border-bottom: none;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
   z-index: 1;
 }
 
 .folder-back {
   position: absolute;
-  top: 20px;
+  top: 26px;
   left: 0;
   right: 0;
   bottom: 0;
-  border-radius: 0 20px 22px 22px;
-  background: linear-gradient(180deg, rgba(32, 44, 68, 0.72) 0%, rgba(14, 21, 38, 0.85) 100%);
+  border-radius: 0 24px 26px 26px;
+  background: linear-gradient(180deg, rgba(28, 34, 48, 0.68) 0%, rgba(12, 16, 26, 0.85) 100%);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  box-shadow: 0 26px 48px -14px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 28px 52px -14px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.15);
   z-index: 2;
   overflow: visible;
 }
 
 .folder-papers {
   position: absolute;
-  inset: 14px 16px 28px 16px;
+  top: 12px;
+  left: 14px;
+  right: 14px;
+  bottom: 24px;
   display: flex;
   justify-content: center;
   align-items: flex-start;
@@ -464,43 +416,43 @@ body {
 
 .folder-paper-card {
   position: absolute;
-  width: 68%;
-  height: 118px;
-  border-radius: 13px;
+  width: 82%;
+  height: 168px;
+  border-radius: 14px;
   overflow: hidden;
-  border: 1.5px solid rgba(255, 255, 255, 0.28);
-  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.45);
+  border: 1.5px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
   transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease;
 }
 
 .folder-paper-left {
-  transform: translate(-14px, -2px) rotate(-6deg);
+  transform: translate(-10px, 6px) rotate(-3deg);
   z-index: 1;
 }
 
 .folder-paper-right {
-  transform: translate(16px, -6px) rotate(5deg);
+  transform: translate(10px, 0px) rotate(2.5deg);
   z-index: 2;
 }
 
 .folder-3d:hover .folder-paper-left {
-  transform: translate(-24px, -26px) rotate(-9deg) scale(1.03);
-  box-shadow: 0 20px 34px rgba(0, 0, 0, 0.55);
+  transform: translate(-20px, -22px) rotate(-6deg) scale(1.02);
+  box-shadow: 0 20px 36px rgba(0, 0, 0, 0.55);
 }
 
 .folder-3d:hover .folder-paper-right {
-  transform: translate(22px, -32px) rotate(8deg) scale(1.04);
-  box-shadow: 0 20px 34px rgba(0, 0, 0, 0.55);
+  transform: translate(18px, -28px) rotate(5deg) scale(1.03);
+  box-shadow: 0 20px 36px rgba(0, 0, 0, 0.55);
 }
 
 .folder-3d.is-open .folder-paper-left {
-  transform: translate(-36px, -48px) rotate(-11deg) scale(1.06);
-  box-shadow: 0 24px 40px rgba(0, 0, 0, 0.65);
+  transform: translate(-30px, -48px) rotate(-8deg) scale(1.04);
+  box-shadow: 0 24px 42px rgba(0, 0, 0, 0.65);
 }
 
 .folder-3d.is-open .folder-paper-right {
-  transform: translate(34px, -54px) rotate(9deg) scale(1.07);
-  box-shadow: 0 24px 40px rgba(0, 0, 0, 0.65);
+  transform: translate(28px, -54px) rotate(7deg) scale(1.05);
+  box-shadow: 0 24px 42px rgba(0, 0, 0, 0.65);
 }
 
 .folder-front {
@@ -508,75 +460,82 @@ body {
   left: 0;
   right: 0;
   bottom: 0;
-  height: 67%;
-  padding: 22px 24px;
+  height: 76%;
+  padding: 26px 28px;
   display: flex;
   align-items: flex-end;
-  border-radius: 18px 18px 22px 22px;
-  background: linear-gradient(155deg, rgba(255, 255, 255, 0.12) 0%, rgba(22, 32, 54, 0.72) 45%, rgba(10, 16, 30, 0.88) 100%);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32), inset 0 -1px 0 rgba(255, 255, 255, 0.06), 0 -6px 20px rgba(0, 0, 0, 0.28);
+  border-radius: 22px 22px 26px 26px;
+  background: linear-gradient(
+    165deg,
+    rgba(255, 255, 255, 0.08) 0%,
+    rgba(22, 28, 42, 0.62) 45%,
+    rgba(10, 14, 24, 0.88) 100%
+  );
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.05),
+    0 -8px 24px rgba(0, 0, 0, 0.3);
   transform-origin: bottom center;
   transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
   z-index: 4;
 }
 
 .folder-3d:hover .folder-front {
-  transform: rotateX(-13deg);
-  border-color: rgba(147, 197, 253, 0.38);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.38), 0 10px 24px rgba(37, 99, 235, 0.14);
+  transform: rotateX(-12deg);
+  border-color: rgba(147, 197, 253, 0.34);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32), 0 12px 28px rgba(37, 99, 235, 0.14);
 }
 
 .folder-3d.is-open .folder-front {
-  transform: rotateX(-24deg);
-  border-color: rgba(96, 165, 250, 0.48);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.42), 0 14px 28px rgba(37, 99, 235, 0.2);
+  transform: rotateX(-22deg);
+  border-color: rgba(96, 165, 250, 0.45);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.36), 0 16px 32px rgba(37, 99, 235, 0.2);
 }
 
 .folder-3d.folder-empty:hover .folder-front {
   transform: rotateX(-10deg);
-  border-color: rgba(255, 255, 255, 0.3);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 10px 22px rgba(0, 0, 0, 0.32);
+  border-color: rgba(255, 255, 255, 0.26);
 }
 
 .folder-3d.folder-empty.is-open .folder-front {
-  transform: rotateX(-20deg);
-  border-color: rgba(255, 255, 255, 0.36);
+  transform: rotateX(-18deg);
+  border-color: rgba(255, 255, 255, 0.32);
 }
 
+/* Tombol titik 3 selalu terlihat rapi seperti di foto referensi */
 .folder-dots {
-  opacity: 0;
-  pointer-events: none;
-  transform: scale(0.9);
-  transition: opacity 0.22s ease, transform 0.22s ease, background-color 0.2s ease;
+  opacity: 0.9;
+  pointer-events: auto;
+  transition: opacity 0.22s ease, transform 0.22s ease, background-color 0.2s ease, border-color 0.2s ease;
 }
 
 .folder-3d:hover .folder-dots,
-.folder-3d.is-open .folder-dots,
-.folder-3d.menu-open .folder-dots {
+.folder-item-shell.has-menu-open .folder-dots {
   opacity: 1;
-  pointer-events: auto;
-  transform: scale(1);
+  transform: scale(1.04);
 }
 
+/* Popover berada di luar 3D transform agar selalu mengambang di atas folder */
 .folder-popover {
   position: absolute;
-  right: 16px;
-  bottom: 66px;
-  min-width: 186px;
+  right: 22px;
+  bottom: 76px;
+  min-width: 196px;
   padding: 6px;
   border-radius: 14px;
-  background: rgba(15, 23, 42, 0.94);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  background: rgba(15, 23, 42, 0.96);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
   border: 1px solid rgba(255, 255, 255, 0.18);
-  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.58);
-  z-index: 40;
+  box-shadow: 0 20px 42px rgba(0, 0, 0, 0.68);
+  z-index: 999;
+  animation: fadeSlideUp 0.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.folder-3d.menu-open .folder-popover {
+.folder-item-shell.has-menu-open .folder-popover {
   display: block;
 }
 
@@ -584,10 +543,10 @@ body {
   width: 100%;
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 8px 10px;
+  gap: 9px;
+  padding: 9px 11px;
   border-radius: 9px;
-  font-size: 12px;
+  font-size: 12.5px;
   font-weight: 600;
   color: #e2e8f0;
   text-align: left;
@@ -595,7 +554,7 @@ body {
 }
 
 .folder-popover-item:hover {
-  background: rgba(37, 99, 235, 0.26);
+  background: rgba(37, 99, 235, 0.28);
   color: #ffffff;
 }
 
@@ -675,7 +634,7 @@ body {
   border-radius: inherit;
   background: radial-gradient(
     180px circle at var(--gx, 50%) var(--gy, 50%),
-    rgba(96, 165, 250, 0.16),
+    rgba(96, 165, 250, 0.14),
     transparent 70%
   );
   opacity: 0;
@@ -717,7 +676,7 @@ body {
 @keyframes fadeSlideUp {
   from {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(10px);
   }
   to {
     opacity: 1;
@@ -736,7 +695,6 @@ body {
   .hero-portrait-stage,
   .mascot-float,
   .mascot-eye,
-  .mascot-hand,
   .nav-mascot,
   .reveal,
   .tab-panel {
@@ -747,8 +705,7 @@ body {
   }
   .folder-3d,
   .folder-front,
-  .folder-paper-card,
-  .collage-card {
+  .folder-paper-card {
     transition: none !important;
   }
 }

@@ -8,14 +8,12 @@ const translations = {
     'nav.about': 'About',
     'nav.portfolio': 'Portfolio',
     'nav.contact': 'Contact',
-    'about.heading': 'About Me',
     'hero.greeting': "Hi, I'm",
     'hero.bio': 'Saya merupakan siswa Pengembangan Perangkat Lunak dan Gim di SMKN 2 Banjarmasin yang memiliki ketertarikan pada pengembangan website, pemrograman, desain digital, dan pembuatan game interaktif. Saya senang mempelajari teknologi baru serta mengembangkan ide menjadi karya digital.',
     'hero.ctaContact': 'Hubungi Saya',
-    'hero.ctaProjects': 'Lihat Proyek',
+    'hero.ctaProjects': 'View Projects',
     'edu.title': 'Education',
     'edu.period': '2024 – Sekarang',
-    'edu.schoolType': 'Sekolah Menengah Kejuruan',
     'edu.majorDesc': 'Pengembangan Perangkat Lunak dan Gim',
     'skills.title': 'Skills',
     'skills.gameDev': 'Pengembangan Game',
@@ -59,14 +57,12 @@ const translations = {
     'nav.about': 'About',
     'nav.portfolio': 'Portfolio',
     'nav.contact': 'Contact',
-    'about.heading': 'About Me',
     'hero.greeting': "Hi, I'm",
     'hero.bio': 'I am a Software and Game Development student at SMKN 2 Banjarmasin with an interest in web development, programming, digital design, and interactive game creation. I enjoy learning new technologies and turning ideas into digital works.',
     'hero.ctaContact': 'Contact Me',
     'hero.ctaProjects': 'View Projects',
     'edu.title': 'Education',
     'edu.period': '2024 – Present',
-    'edu.schoolType': 'Vocational High School',
     'edu.majorDesc': 'Software & Game Development',
     'skills.title': 'Skills',
     'skills.gameDev': 'Game Development',
@@ -110,6 +106,7 @@ const translations = {
 
 // =========================================================================
 // 2. Animated Interactive Topographic Contour Canvas
+//    (Dark Section: Gerak sendiri tanpa interaksi kursor | Light Section: Reaktif kursor)
 // =========================================================================
 let targetLightMix = 0;
 
@@ -120,8 +117,8 @@ function initTopoBackground() {
   if (!ctx) return;
 
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const CELL = 22;
-  const LEVELS = [-0.96, -0.78, -0.6, -0.42, -0.24, -0.06, 0.12, 0.3, 0.48, 0.66, 0.84, 1.0];
+  const CELL = 16;
+  const LEVELS = [-0.95, -0.78, -0.61, -0.44, -0.27, -0.1, 0.07, 0.24, 0.41, 0.58, 0.75, 0.92];
 
   let width = 0;
   let height = 0;
@@ -133,35 +130,32 @@ function initTopoBackground() {
   let pointerPxY = -9999;
   let smoothPtrX = -9999;
   let smoothPtrY = -9999;
-  let lastWakeX = -9999;
-  let lastWakeY = -9999;
-  let lastWakeTime = 0;
   let pointerActive = false;
   let currentLightMix = 0;
   let rafId = 0;
   let startTime = performance.now();
 
   const ripples = [];
-  const MAX_RIPPLES = 8;
+  const MAX_RIPPLES = 6;
 
   const spawnRipple = (x, y, isClick) => {
-    if (prefersReduced || currentLightMix < 0.45) return;
+    if (prefersReduced || currentLightMix < 0.5) return;
     if (ripples.length >= MAX_RIPPLES) ripples.shift();
-    const maxR = isClick ? Math.min(width, height) * 0.34 : 115;
+    const maxR = isClick ? Math.min(width, height) * 0.32 : 120;
     ripples.push({
       x,
       y,
       start: performance.now(),
       maxR,
-      speed: isClick ? 125 : 85,
-      amp: isClick ? 0.11 : 0.05,
-      sigma: isClick ? 44 : 32,
-      freq: isClick ? 0.095 : 0.085,
+      speed: isClick ? 130 : 80,
+      amp: isClick ? 0.14 : 0.04,
+      sigma: isClick ? 46 : 34,
+      freq: isClick ? 0.085 : 0.075,
     });
   };
 
   const resize = () => {
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.75);
     width = window.innerWidth;
     height = window.innerHeight;
     canvas.width = Math.floor(width * dpr);
@@ -172,14 +166,13 @@ function initTopoBackground() {
     field = new Float32Array(cols * rows);
   };
 
-  // Smooth multi-harmonic elevation field (calm, organic, non-repeating)
   const sampleElevation = (wx, wy, t) => {
-    const nx = wx * 0.003;
-    const ny = wy * 0.003;
-    const a = Math.sin(nx * 1.15 + t * 0.11) * Math.cos(ny * 0.95 - t * 0.085);
-    const b = Math.sin((nx * 0.72 - ny * 1.08) + t * 0.07) * 0.65;
-    const c = Math.cos((nx * 1.55 + ny * 1.32) - t * 0.09) * 0.42;
-    const d = Math.sin(nx * 2.15 + Math.cos(ny * 1.7 + t * 0.06)) * 0.28;
+    const nx = wx * 0.0028;
+    const ny = wy * 0.0028;
+    const a = Math.sin(nx * 1.15 + t * 0.1) * Math.cos(ny * 0.95 - t * 0.08);
+    const b = Math.sin((nx * 0.72 - ny * 1.08) + t * 0.065) * 0.65;
+    const c = Math.cos((nx * 1.55 + ny * 1.32) - t * 0.085) * 0.4;
+    const d = Math.sin(nx * 2.1 + Math.cos(ny * 1.65 + t * 0.055)) * 0.25;
     return (a + b + c + d) * 0.58;
   };
 
@@ -188,24 +181,27 @@ function initTopoBackground() {
   const drawFrame = (now) => {
     const elapsed = prefersReduced ? 0 : (now - startTime) * 0.001;
 
-    currentLightMix += (targetLightMix - currentLightMix) * 0.08;
-    const isLightInteractive = currentLightMix >= 0.45 && !prefersReduced;
+    currentLightMix += (targetLightMix - currentLightMix) * 0.085;
+    const isLightInteractive = currentLightMix >= 0.5 && !prefersReduced;
 
-    if (pointerActive && isLightInteractive) {
+    if (!isLightInteractive) {
+      smoothPtrX = -9999;
+      smoothPtrY = -9999;
+      ripples.length = 0;
+    } else if (pointerActive) {
       if (smoothPtrX < -900) {
         smoothPtrX = pointerPxX;
         smoothPtrY = pointerPxY;
       } else {
-        smoothPtrX += (pointerPxX - smoothPtrX) * 0.045;
-        smoothPtrY += (pointerPxY - smoothPtrY) * 0.045;
+        smoothPtrX += (pointerPxX - smoothPtrX) * 0.09;
+        smoothPtrY += (pointerPxY - smoothPtrY) * 0.09;
       }
     }
 
     const scrollOffset = (window.scrollY || 0) * 0.1;
-    const driftX = elapsed * 5.5;
-    const driftY = elapsed * 3.8;
+    const driftX = elapsed * 5.0;
+    const driftY = elapsed * 3.5;
 
-    // Background color interpolation: dark navy (#050811) -> off-white (#f8fafc)
     const bgR = Math.round(lerpVal(5, 248, currentLightMix));
     const bgG = Math.round(lerpVal(8, 250, currentLightMix));
     const bgB = Math.round(lerpVal(17, 252, currentLightMix));
@@ -215,9 +211,7 @@ function initTopoBackground() {
     const originX = -CELL + driftX;
     const originY = -CELL + scrollOffset + driftY;
 
-    if (!isLightInteractive) {
-      ripples.length = 0;
-    } else {
+    if (isLightInteractive) {
       for (let i = ripples.length - 1; i >= 0; i--) {
         const rp = ripples[i];
         const radius = ((now - rp.start) * 0.001) * rp.speed;
@@ -229,6 +223,9 @@ function initTopoBackground() {
         }
       }
     }
+
+    const bumpRadius = 210;
+    const bumpRadiusSq = bumpRadius * bumpRadius;
 
     for (let r = 0; r < rows; r++) {
       const sy = (r - 1) * CELL;
@@ -243,10 +240,10 @@ function initTopoBackground() {
             const dx = sx - smoothPtrX;
             const dy = sy - smoothPtrY;
             const distSq = dx * dx + dy * dy;
-            if (distSq < 19600) {
-              const dist = Math.sqrt(distSq);
-              const falloff = Math.exp(-(dist * dist) / (2 * 56 * 56));
-              val += falloff * (0.09 + 0.03 * Math.sin(dist * 0.065 - elapsed * 1.6)) * currentLightMix;
+            if (distSq < bumpRadiusSq) {
+              const normDist = Math.sqrt(distSq) / bumpRadius;
+              const falloff = Math.cos(normDist * Math.PI * 0.5);
+              val += falloff * falloff * 0.34 * currentLightMix;
             }
           }
 
@@ -269,7 +266,7 @@ function initTopoBackground() {
       }
     }
 
-    ctx.lineWidth = 1.0;
+    ctx.lineWidth = 1.05;
     ctx.lineCap = 'round';
 
     for (let l = 0; l < LEVELS.length; l++) {
@@ -277,7 +274,7 @@ function initTopoBackground() {
       const strokeR = Math.round(lerpVal(96, 148, currentLightMix));
       const strokeG = Math.round(lerpVal(130, 163, currentLightMix));
       const strokeB = Math.round(lerpVal(182, 184, currentLightMix));
-      const alpha = lerpVal(0.14 + (l % 2) * 0.03, 0.24 + (l % 2) * 0.05, currentLightMix);
+      const alpha = lerpVal(0.14 + (l % 2) * 0.03, 0.25 + (l % 2) * 0.05, currentLightMix);
       ctx.strokeStyle = `rgba(${strokeR}, ${strokeG}, ${strokeB}, ${alpha.toFixed(3)})`;
 
       ctx.beginPath();
@@ -373,24 +370,21 @@ function initTopoBackground() {
     pointerPxX = e.clientX;
     pointerPxY = e.clientY;
     pointerActive = true;
+  };
 
-    if (currentLightMix < 0.45) return;
-    const now = performance.now();
-    const moved = Math.hypot(e.clientX - lastWakeX, e.clientY - lastWakeY);
-    if (moved > 32 && now - lastWakeTime > 75) {
-      spawnRipple(e.clientX, e.clientY, false);
-      lastWakeX = e.clientX;
-      lastWakeY = e.clientY;
-      lastWakeTime = now;
-    }
+  const onPointerLeave = () => {
+    pointerActive = false;
   };
 
   const onPointerDown = (e) => {
-    spawnRipple(e.clientX, e.clientY, true);
+    if (currentLightMix >= 0.5) {
+      spawnRipple(e.clientX, e.clientY, true);
+    }
   };
 
   window.addEventListener('resize', resize, { passive: true });
   window.addEventListener('pointermove', onPointerMove, { passive: true });
+  window.addEventListener('pointerleave', onPointerLeave, { passive: true });
   window.addEventListener('pointerdown', onPointerDown, { passive: true });
   resize();
   rafId = requestAnimationFrame(drawFrame);
@@ -399,6 +393,7 @@ function initTopoBackground() {
     cancelAnimationFrame(rafId);
     window.removeEventListener('resize', resize);
     window.removeEventListener('pointermove', onPointerMove);
+    window.removeEventListener('pointerleave', onPointerLeave);
     window.removeEventListener('pointerdown', onPointerDown);
   };
 }
@@ -461,13 +456,9 @@ document.addEventListener('DOMContentLoaded', () => {
     navIndicator.style.transform = `translateX(${linkRect.left - navRect.left}px)`;
 
     if (navMascot) {
-      const mascotWidth = navMascot.offsetWidth || 48;
+      const mascotWidth = navMascot.offsetWidth || 42;
       const centerOffset = (linkRect.left - navRect.left) + linkRect.width / 2 - mascotWidth / 2;
       navMascot.style.transform = `translateX(${centerOffset.toFixed(1)}px)`;
-
-      const sec = activeLink.dataset.section;
-      navMascot.classList.toggle('point-left', sec === 'about');
-      navMascot.classList.toggle('point-right', sec === 'contact');
     }
   }
 
@@ -530,14 +521,15 @@ document.addEventListener('DOMContentLoaded', () => {
   requestAnimationFrame(positionNavIndicator);
 
   // =========================================================================
-  // 5. 3D Folder Interaction (Hover, Click-to-Open Preview, Three-Dots Menu)
+  // 5. 3D Folder Interaction (Hover, Click-to-Open Preview, External Popover)
   // =========================================================================
+  const folderShells = document.querySelectorAll('.folder-item-shell');
   const folders = document.querySelectorAll('.folder-3d');
   const folderPopovers = document.querySelectorAll('[data-folder-popover]');
   const folderMenuBtns = document.querySelectorAll('[data-folder-menu-btn]');
 
   const closeAllFolderPopovers = () => {
-    folders.forEach((f) => f.classList.remove('menu-open'));
+    folderShells.forEach((s) => s.classList.remove('has-menu-open'));
     folderPopovers.forEach((pop) => pop.classList.add('hidden'));
     folderMenuBtns.forEach((b) => b.setAttribute('aria-expanded', 'false'));
   };
@@ -547,8 +539,8 @@ document.addEventListener('DOMContentLoaded', () => {
       const rect = folder.getBoundingClientRect();
       const nx = (e.clientX - rect.left) / rect.width - 0.5;
       const ny = (e.clientY - rect.top) / rect.height - 0.5;
-      folder.style.setProperty('--rx', `${(-ny * 6).toFixed(2)}deg`);
-      folder.style.setProperty('--ry', `${(nx * 8).toFixed(2)}deg`);
+      folder.style.setProperty('--rx', `${(-ny * 5).toFixed(2)}deg`);
+      folder.style.setProperty('--ry', `${(nx * 7).toFixed(2)}deg`);
     });
 
     folder.addEventListener('pointerleave', () => {
@@ -557,7 +549,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     folder.addEventListener('click', (e) => {
-      if (e.target.closest('[data-folder-menu-btn]') || e.target.closest('[data-folder-popover]')) {
+      if (e.target.closest('[data-folder-menu-btn]')) {
         return;
       }
       e.stopPropagation();
@@ -572,12 +564,12 @@ document.addEventListener('DOMContentLoaded', () => {
     btn.addEventListener('click', (e) => {
       e.stopPropagation();
       const name = btn.dataset.folderMenuBtn;
-      const parentFolder = btn.closest('.folder-3d');
-      const targetPop = parentFolder?.querySelector(`[data-folder-popover="${name}"]`);
-      const wasOpen = parentFolder?.classList.contains('menu-open');
+      const shell = btn.closest('.folder-item-shell');
+      const targetPop = shell?.querySelector(`[data-folder-popover="${name}"]`);
+      const wasOpen = shell?.classList.contains('has-menu-open');
       closeAllFolderPopovers();
-      if (!wasOpen && parentFolder && targetPop) {
-        parentFolder.classList.add('menu-open');
+      if (!wasOpen && shell && targetPop) {
+        shell.classList.add('has-menu-open');
         targetPop.classList.remove('hidden');
         btn.setAttribute('aria-expanded', 'true');
       }
@@ -595,7 +587,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   document.addEventListener('click', (e) => {
-    if (!e.target.closest('.folder-3d')) {
+    if (!e.target.closest('.folder-item-shell')) {
       closeAllFolderPopovers();
       folders.forEach((f) => f.classList.remove('is-open'));
     }
@@ -707,19 +699,19 @@ document.addEventListener('DOMContentLoaded', () => {
         { text: 'PAUD', cls: 'bg-blue-500/15 text-blue-800' },
       ],
       descKey: 'project.modalDesc',
-      link: 'https://scratch.mit.edu/users/Goat_Tama',
-      linkLabel: 'Scratch (Goat_Tama)',
+      link: 'https://scratch.mit.edu/projects/1375821049',
+      linkLabel: 'Scratch (Berburu Bola Naga)',
     },
     ngawi: {
       title: 'Ngawi Fighter',
-      img: 'assets/ngawi-fighter.svg',
+      img: 'assets/ngawi-fighter.png',
       badges: [
         { text: 'Game', cls: 'bg-blue-500/15 text-blue-800' },
         { text: 'Action', cls: 'bg-indigo-500/15 text-indigo-800' },
       ],
       descKey: 'project.ngawiModalDesc',
-      link: '',
-      linkLabel: '',
+      link: 'https://scratch.mit.edu/projects/1397618176',
+      linkLabel: 'Scratch (Ngawi Fighter)',
     },
     webAgensi: {
       title: 'Web Agensi',
@@ -794,7 +786,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // =========================================================================
-  // 9. Contact Form Feedback
+  // 8. Contact Form Feedback
   // =========================================================================
   const contactForm = document.getElementById('contact-form');
   const contactStatus = document.getElementById('contact-status');
@@ -809,7 +801,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // =========================================================================
-  // 10. Interactive Comments Section (0 comments initially + localStorage)
+  // 9. Interactive Comments Section (0 comments initially + localStorage)
   // =========================================================================
   const STORAGE_KEY = 'agil_portfolio_comments_v2';
   let comments = [];
@@ -918,7 +910,7 @@ document.addEventListener('DOMContentLoaded', () => {
   renderComments();
 
   // =========================================================================
-  // 11. Scroll Reveal Observer
+  // 10. Scroll Reveal Observer
   // =========================================================================
   const observer = new IntersectionObserver(
     (entries) => {
