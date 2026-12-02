@@ -25,6 +25,8 @@ const translations = {
     'project.modalDesc': 'Game edukasi untuk anak PAUD yang bertujuan mengenalkan angka 1 sampai 7 melalui mekanik permainan interaktif dan menyenangkan.',
     'project.ngawiDesc': 'Project ini dikembangkan bersama Claude sebagai bagian dari proses pengembangan dan eksplorasi ide.',
     'project.ngawiModalDesc': 'Project ini dikembangkan bersama Claude sebagai bagian dari proses pengembangan dan eksplorasi ide.',
+    'project.webAgensiDesc': 'Website latihan untuk belajar HTML yang masih berjalan lokal dan belum di-hosting.',
+    'project.webAgensiModalDesc': 'Website latihan untuk belajar HTML yang dibuat sebagai wadah eksperimen struktur halaman dan tampilan; saat ini masih lokal dan belum di-hosting.',
     'project.details': 'Details',
     'empty.certificates': 'Belum ada sertifikat',
     'empty.awards': 'Belum ada penghargaan',
@@ -69,6 +71,8 @@ const translations = {
     'project.modalDesc': 'An educational game for early childhood (PAUD) designed to introduce numbers 1 through 7 with fun, interactive gameplay.',
     'project.ngawiDesc': 'This project was developed together with Claude as part of the development and idea exploration process.',
     'project.ngawiModalDesc': 'This project was developed together with Claude as part of the development and idea exploration process.',
+    'project.webAgensiDesc': 'A practice website for learning HTML that currently runs locally and has not been hosted yet.',
+    'project.webAgensiModalDesc': 'A practice website built to learn HTML page structure and layout; currently local and not yet hosted online.',
     'project.details': 'Details',
     'empty.certificates': 'No certificates yet',
     'empty.awards': 'No awards yet',
@@ -198,8 +202,6 @@ function initTopoBackground() {
     ctx.fillStyle = `rgb(${bgR}, ${bgG}, ${bgB})`;
     ctx.fillRect(0, 0, width, height);
 
-    // About (Dark Mode): pure subtle drift, NO ripple or pointer distortion
-    // Portfolio & Contact (Light Mode): smooth radial water ripple & stone-throw waves
     const originX = -CELL + driftX;
     const originY = -CELL + scrollOffset + driftY;
 
@@ -227,19 +229,17 @@ function initTopoBackground() {
         let val = sampleElevation(originX + c * CELL, wy, elapsed);
 
         if (isLightInteractive) {
-          // Ultra-subtle concentric contour well around live pointer
           if (pointerActive && smoothPtrX > -900) {
             const dx = sx - smoothPtrX;
             const dy = sy - smoothPtrY;
             const distSq = dx * dx + dy * dy;
-            if (distSq < 19600) { // radius 140px
+            if (distSq < 19600) {
               const dist = Math.sqrt(distSq);
               const falloff = Math.exp(-(dist * dist) / (2 * 56 * 56));
               val += falloff * (0.09 + 0.03 * Math.sin(dist * 0.065 - elapsed * 1.6)) * currentLightMix;
             }
           }
 
-          // Smooth expanding stone-throw & cursor-wake circular ripples
           for (let i = 0; i < ripples.length; i++) {
             const rp = ripples[i];
             const band = rp.sigma * 2.4;
@@ -259,7 +259,6 @@ function initTopoBackground() {
       }
     }
 
-    // Draw contour isolines via Marching Squares
     ctx.lineWidth = 1.0;
     ctx.lineCap = 'round';
 
@@ -301,7 +300,6 @@ function initTopoBackground() {
             return Math.max(0, Math.min(1, (iso - a) / diff));
           };
 
-          // Edge midpoints: top(0), right(1), bottom(2), left(3)
           const topX = x0 + CELL * interp(v0, v1);
           const rightY = y0 + CELL * interp(v1, v2);
           const bottomX = x0 + CELL * interp(v3, v2);
@@ -470,14 +468,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const portfolioSection = document.getElementById('portfolio');
     const lightSwitchY = portfolioSection ? getDocTop(portfolioSection) - 220 : 1200;
 
-    // Switch navbar dark -> light when entering light Portfolio zone
     if (scrollY >= lightSwitchY) {
       navbar?.classList.add('nav-light');
     } else {
       navbar?.classList.remove('nav-light');
     }
 
-    // Cinematic PORTFOLIO scroll-zoom animation (150vh pinned section)
     if (zoomWrapper && zoomText && whiteFlash) {
       const rect = zoomWrapper.getBoundingClientRect();
       const scrollable = Math.max(zoomWrapper.offsetHeight - window.innerHeight, 1);
@@ -491,13 +487,11 @@ document.addEventListener('DOMContentLoaded', () => {
       const flashOpacity = progress < 0.38 ? 0 : Math.min(1, (progress - 0.38) / 0.48);
       whiteFlash.style.opacity = flashOpacity.toFixed(3);
 
-      // Sync global topographic canvas dark -> light theme
       targetLightMix = scrollY >= lightSwitchY ? 1 : flashOpacity;
     } else {
       targetLightMix = scrollY >= lightSwitchY ? 1 : 0;
     }
 
-    // Active nav link (using true document-relative Y)
     let currentId = 'about';
     sections.forEach((sec) => {
       if (scrollY >= getDocTop(sec) - 260) {
@@ -552,7 +546,6 @@ document.addEventListener('DOMContentLoaded', () => {
       folder.style.setProperty('--ry', '0deg');
     });
 
-    // Clicking folder body opens/closes its 3D preview state without leaving About
     folder.addEventListener('click', (e) => {
       if (e.target.closest('[data-folder-menu-btn]') || e.target.closest('[data-folder-popover]')) {
         return;
@@ -693,7 +686,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // =========================================================================
-  // 7. Project Detail Modal (Berburu Bola Naga & Ngawi Fighter)
+  // 7. Project Detail Modal (Berburu Bola Naga, Ngawi Fighter & Web Agensi)
   // =========================================================================
   const PROJECT_DATA = {
     berburu: {
@@ -715,6 +708,17 @@ document.addEventListener('DOMContentLoaded', () => {
         { text: 'Action', cls: 'bg-indigo-500/15 text-indigo-800' },
       ],
       descKey: 'project.ngawiModalDesc',
+      link: '',
+      linkLabel: '',
+    },
+    webAgensi: {
+      title: 'Web Agensi',
+      img: 'assets/web-agensi.jpg',
+      badges: [
+        { text: 'HTML', cls: 'bg-orange-500/15 text-orange-800' },
+        { text: 'Local', cls: 'bg-slate-500/15 text-slate-700' },
+      ],
+      descKey: 'project.webAgensiModalDesc',
       link: '',
       linkLabel: '',
     },
