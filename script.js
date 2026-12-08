@@ -883,7 +883,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // 9. Real-Time Comments Section (Supabase)
   // =========================================================================
   // GANTI 2 BARIS DI BAWAH INI DENGAN PROJECT URL & PUBLISHABLE/ANON KEY KAMU
-  const SUPABASE_URL = 'https://mrfvkmoetuocbjwqvewv.supabase.co/rest/v1/';
+  const SUPABASE_URL = 'https://mrfvkmoetuocbjwqvewv.supabase.co';
   const SUPABASE_ANON_KEY = 'sb_publishable_BwquQVgN3orvzmY_CPIt7w_veudTQ4T';
 
   const isSupabaseConfigured =
