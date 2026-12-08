@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Agil Baratama — Portfolio (Reference-Matched Motion & Visual System)
+   Agil Baratama — Portfolio (Cursor-Tracked Zoom-Through & Card Tabs)
    ========================================================================== */
 
 :root {
@@ -56,7 +56,7 @@ body {
 }
 
 .nav-pill.nav-light {
-  background: rgba(255, 255, 255, 0.38);
+  background: rgba(255, 255, 255, 0.45);
   backdrop-filter: blur(16px) saturate(160%);
   -webkit-backdrop-filter: blur(16px) saturate(160%);
   border: 1px solid rgba(15, 23, 42, 0.1);
@@ -342,7 +342,7 @@ body {
 }
 
 /* ==========================================================================
-   Interactive 3D Glassy Layered Folders (Proporsional Besar Seperti Referensi)
+   Interactive 3D Glassy Layered Folders
    ========================================================================== */
 .folder-item-shell {
   position: relative;
@@ -505,7 +505,6 @@ body {
   border-color: rgba(255, 255, 255, 0.32);
 }
 
-/* Tombol titik 3 selalu terlihat rapi seperti di foto referensi */
 .folder-dots {
   opacity: 0.9;
   pointer-events: auto;
@@ -518,7 +517,6 @@ body {
   transform: scale(1.04);
 }
 
-/* Popover berada di luar 3D transform agar selalu mengambang di atas folder */
 .folder-popover {
   position: absolute;
   right: 22px;
@@ -559,11 +557,12 @@ body {
 }
 
 /* ==========================================================================
-   Cinematic Scroll-Zoom "PORTFOLIO" Transition (Pinned 150vh -> Sticky 100vh)
+   Cinematic Cursor-Tracked Zoom-Through "PORTFOLIO" Transition
+   (Tanpa layar putih transparan — huruf putih membesar menembus layar!)
    ========================================================================== */
 .portfolio-zoom-section {
   position: relative;
-  height: 150vh;
+  height: 210vh;
 }
 
 .portfolio-zoom-sticky {
@@ -577,38 +576,60 @@ body {
   overflow: hidden;
 }
 
-.portfolio-white-flash {
-  position: absolute;
-  inset: 0;
-  background-color: #f8fafc;
-  opacity: 0;
-  pointer-events: none;
-  z-index: 1;
+.portfolio-zoom-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 #portfolio-zoom-text {
-  position: relative;
-  z-index: 2;
+  display: inline-block;
+  font-size: clamp(3.6rem, 13.8vw, 13rem);
   font-weight: 900;
-  letter-spacing: -0.04em;
-  line-height: 0.9;
-  will-change: transform, opacity;
+  color: #f8fafc;
+  letter-spacing: -0.03em;
+  line-height: 0.95;
+  transform-origin: 50% 50%;
+  will-change: transform, transform-origin;
 }
 
 /* ==========================================================================
-   Portfolio Segmented Tabs & Horizontal Carousel
+   Large Rounded-Corner Card Tabs (Projects | Certificates | Awards)
    ========================================================================== */
+.portfolio-card-tabs {
+  box-shadow: 0 16px 38px -14px rgba(15, 23, 42, 0.1), inset 0 1px 0 #ffffff;
+}
+
 .tab-indicator {
   position: absolute;
-  top: 6px;
-  bottom: 6px;
+  top: 8px;
+  bottom: 8px;
   left: 0;
-  border-radius: 9999px;
+  border-radius: 14px;
   background: #2563eb;
-  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.38);
-  transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), width 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow: 0 8px 22px -4px rgba(37, 99, 235, 0.45);
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), width 0.38s cubic-bezier(0.22, 1, 0.36, 1);
   z-index: 1;
   pointer-events: none;
+}
+
+.tab-btn-divider::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 22%;
+  bottom: 22%;
+  width: 1px;
+  background: rgba(148, 163, 184, 0.25);
+  pointer-events: none;
+}
+
+.tab-btn.active::before,
+.tab-btn.active + .tab-btn-divider::before {
+  opacity: 0;
 }
 
 .carousel-track {
@@ -708,4 +729,22 @@ body {
   .folder-paper-card {
     transition: none !important;
   }
+}
+/* ==========================================================================
+   Single Certificate Paper Animation inside 3D Folder
+   ========================================================================== */
+.folder-paper-single {
+  width: 84%;
+  transform: translate(0px, 4px) rotate(-1.5deg);
+  z-index: 2;
+}
+
+.folder-3d:hover .folder-paper-single {
+  transform: translate(0px, -26px) rotate(1.5deg) scale(1.03);
+  box-shadow: 0 22px 38px rgba(0, 0, 0, 0.58);
+}
+
+.folder-3d.is-open .folder-paper-single {
+  transform: translate(0px, -52px) rotate(2deg) scale(1.05);
+  box-shadow: 0 26px 44px rgba(0, 0, 0, 0.68);
 }

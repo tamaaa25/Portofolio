@@ -31,6 +31,10 @@ const translations = {
     'project.webAgensiDesc': 'Website latihan untuk belajar HTML yang masih berjalan lokal dan belum di-hosting.',
     'project.webAgensiModalDesc': 'Website latihan untuk belajar HTML yang dibuat sebagai wadah eksperimen struktur halaman dan tampilan; saat ini masih lokal dan belum di-hosting.',
     'project.details': 'Details',
+    'cert.view': 'View Certificate',
+    'cert.openFull': 'Buka Gambar Penuh',
+    'cert.manajemenTitle': 'Belajar Manajemen Proyek',
+    'cert.manajemenDesc': 'Sertifikat kelulusan kelas Belajar Manajemen Proyek.',
     'empty.certificates': 'Belum ada sertifikat',
     'empty.awards': 'Belum ada penghargaan',
     'contact.heading': 'Hubungi Saya',
@@ -80,6 +84,10 @@ const translations = {
     'project.webAgensiDesc': 'A practice website for learning HTML that currently runs locally and has not been hosted yet.',
     'project.webAgensiModalDesc': 'A practice website built to learn HTML page structure and layout; currently local and not yet hosted online.',
     'project.details': 'Details',
+    'cert.view': 'View Certificate',
+    'cert.openFull': 'Open Full Image',
+    'cert.manajemenTitle': 'Belajar Manajemen Proyek',
+    'cert.manajemenDesc': 'Certificate of completion for Belajar Manajemen Proyek.',
     'empty.certificates': 'No certificates yet',
     'empty.awards': 'No awards yet',
     'contact.heading': 'Contact Me',
@@ -106,7 +114,6 @@ const translations = {
 
 // =========================================================================
 // 2. Animated Interactive Topographic Contour Canvas
-//    (Dark Section: Gerak sendiri tanpa interaksi kursor | Light Section: Reaktif kursor)
 // =========================================================================
 let targetLightMix = 0;
 
@@ -181,7 +188,7 @@ function initTopoBackground() {
   const drawFrame = (now) => {
     const elapsed = prefersReduced ? 0 : (now - startTime) * 0.001;
 
-    currentLightMix += (targetLightMix - currentLightMix) * 0.085;
+    currentLightMix += (targetLightMix - currentLightMix) * 0.24;
     const isLightInteractive = currentLightMix >= 0.5 && !prefersReduced;
 
     if (!isLightInteractive) {
@@ -388,14 +395,6 @@ function initTopoBackground() {
   window.addEventListener('pointerdown', onPointerDown, { passive: true });
   resize();
   rafId = requestAnimationFrame(drawFrame);
-
-  return () => {
-    cancelAnimationFrame(rafId);
-    window.removeEventListener('resize', resize);
-    window.removeEventListener('pointermove', onPointerMove);
-    window.removeEventListener('pointerleave', onPointerLeave);
-    window.removeEventListener('pointerdown', onPointerDown);
-  };
 }
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -436,7 +435,8 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // =========================================================================
-  // 4. Adaptive Navbar + Sliding Indicator + Scroll-Zoom Transition
+  // 4. Adaptive Navbar + Cursor-Tracked Zoom-Through "PORTFOLIO" Transition
+  //    (Tanpa layar putih transparan — huruf putih membesar menembus layar!)
   // =========================================================================
   const navbar = document.getElementById('navbar');
   const navIndicator = document.getElementById('nav-indicator');
@@ -445,7 +445,37 @@ document.addEventListener('DOMContentLoaded', () => {
   const sections = document.querySelectorAll('section[id]');
   const zoomWrapper = document.getElementById('portfolio-zoom-wrapper');
   const zoomText = document.getElementById('portfolio-zoom-text');
-  const whiteFlash = document.getElementById('portfolio-white-flash');
+
+  // Tracking posisi kursor terhadap kata "PORTFOLIO"
+  let targetOriginX = 50;
+  let targetOriginY = 50;
+  let smoothOriginX = 50;
+  let smoothOriginY = 50;
+  let zoomProgress = 0;
+
+  window.addEventListener('pointermove', (e) => {
+    if (!zoomText || !zoomWrapper) return;
+    const wRect = zoomWrapper.getBoundingClientRect();
+    if (wRect.bottom > 0 && wRect.top < window.innerHeight && zoomProgress < 0.42) {
+      const tRect = zoomText.getBoundingClientRect();
+      if (tRect.width > 0 && tRect.height > 0) {
+        const relX = ((e.clientX - tRect.left) / tRect.width) * 100;
+        const relY = ((e.clientY - tRect.top) / tRect.height) * 100;
+        targetOriginX = Math.max(8, Math.min(92, relX));
+        targetOriginY = Math.max(25, Math.min(75, relY));
+      }
+    }
+  }, { passive: true });
+
+  const updateZoomOriginLoop = () => {
+    if (zoomText) {
+      smoothOriginX += (targetOriginX - smoothOriginX) * 0.14;
+      smoothOriginY += (targetOriginY - smoothOriginY) * 0.14;
+      zoomText.style.transformOrigin = `${smoothOriginX.toFixed(2)}% ${smoothOriginY.toFixed(2)}%`;
+    }
+    requestAnimationFrame(updateZoomOriginLoop);
+  };
+  requestAnimationFrame(updateZoomOriginLoop);
 
   function positionNavIndicator() {
     const activeLink = navLinks.find((l) => l.classList.contains('active'));
@@ -467,30 +497,28 @@ document.addEventListener('DOMContentLoaded', () => {
   const handleScroll = () => {
     const scrollY = window.scrollY;
     const portfolioSection = document.getElementById('portfolio');
-    const lightSwitchY = portfolioSection ? getDocTop(portfolioSection) - 220 : 1200;
+    const lightSwitchY = portfolioSection ? getDocTop(portfolioSection) - 180 : 1200;
 
-    if (scrollY >= lightSwitchY) {
-      navbar?.classList.add('nav-light');
-    } else {
-      navbar?.classList.remove('nav-light');
-    }
-
-    if (zoomWrapper && zoomText && whiteFlash) {
+    if (zoomWrapper && zoomText) {
       const rect = zoomWrapper.getBoundingClientRect();
       const scrollable = Math.max(zoomWrapper.offsetHeight - window.innerHeight, 1);
-      const progress = Math.min(Math.max(-rect.top / scrollable, 0), 1);
+      zoomProgress = Math.min(Math.max(-rect.top / scrollable, 0), 1);
 
-      const scale = 1 + Math.pow(progress, 1.65) * 16;
-      const textOpacity = progress < 0.7 ? 1 : Math.max(0, 1 - (progress - 0.7) / 0.25);
+      const scale = 1 + Math.pow(zoomProgress, 2.35) * 44;
       zoomText.style.transform = `scale(${scale.toFixed(3)})`;
-      zoomText.style.opacity = textOpacity.toFixed(3);
 
-      const flashOpacity = progress < 0.38 ? 0 : Math.min(1, (progress - 0.38) / 0.48);
-      whiteFlash.style.opacity = flashOpacity.toFixed(3);
+      const isFilledWhite = zoomProgress >= 0.86 || scrollY >= lightSwitchY;
+      targetLightMix = isFilledWhite ? 1 : 0;
 
-      targetLightMix = scrollY >= lightSwitchY ? 1 : flashOpacity;
+      if (isFilledWhite) {
+        navbar?.classList.add('nav-light');
+      } else {
+        navbar?.classList.remove('nav-light');
+      }
     } else {
-      targetLightMix = scrollY >= lightSwitchY ? 1 : 0;
+      const isLight = scrollY >= lightSwitchY;
+      targetLightMix = isLight ? 1 : 0;
+      navbar?.classList.toggle('nav-light', isLight);
     }
 
     let currentId = 'about';
@@ -611,7 +639,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // =========================================================================
-  // 6. Portfolio Segmented Tabs + Sliding Indicator + Carousel
+  // 6. Portfolio Rounded-Corner Card Tabs + Sliding Indicator + Carousel
   // =========================================================================
   const tabList = document.getElementById('portfolio-tablist');
   const tabIndicator = document.getElementById('tab-indicator');
@@ -653,42 +681,47 @@ document.addEventListener('DOMContentLoaded', () => {
   });
   requestAnimationFrame(positionTabIndicator);
 
-  // Horizontal Carousel Arrows & Drag-to-Scroll
-  const carousel = document.getElementById('projects-carousel');
-  const prevBtn = document.getElementById('carousel-prev');
-  const nextBtn = document.getElementById('carousel-next');
+  // Helper untuk Carousel Arrows & Drag-to-Scroll (Projects & Certificates)
+  const setupCarousel = (trackId, prevId, nextId) => {
+    const track = document.getElementById(trackId);
+    const prev = document.getElementById(prevId);
+    const next = document.getElementById(nextId);
 
-  prevBtn?.addEventListener('click', () => {
-    carousel?.scrollBy({ left: -460, behavior: 'smooth' });
-  });
-  nextBtn?.addEventListener('click', () => {
-    carousel?.scrollBy({ left: 460, behavior: 'smooth' });
-  });
-
-  if (carousel) {
-    let isDragging = false;
-    let startX = 0;
-    let scrollStart = 0;
-
-    carousel.addEventListener('pointerdown', (e) => {
-      if (e.target.closest('button, a')) return;
-      isDragging = true;
-      startX = e.clientX;
-      scrollStart = carousel.scrollLeft;
+    prev?.addEventListener('click', () => {
+      track?.scrollBy({ left: -460, behavior: 'smooth' });
+    });
+    next?.addEventListener('click', () => {
+      track?.scrollBy({ left: 460, behavior: 'smooth' });
     });
 
-    window.addEventListener('pointermove', (e) => {
-      if (!isDragging) return;
-      carousel.scrollLeft = scrollStart - (e.clientX - startX);
-    });
+    if (track) {
+      let isDragging = false;
+      let startX = 0;
+      let scrollStart = 0;
 
-    window.addEventListener('pointerup', () => {
-      isDragging = false;
-    });
-  }
+      track.addEventListener('pointerdown', (e) => {
+        if (e.target.closest('button, a')) return;
+        isDragging = true;
+        startX = e.clientX;
+        scrollStart = track.scrollLeft;
+      });
+
+      window.addEventListener('pointermove', (e) => {
+        if (!isDragging) return;
+        track.scrollLeft = scrollStart - (e.clientX - startX);
+      });
+
+      window.addEventListener('pointerup', () => {
+        isDragging = false;
+      });
+    }
+  };
+
+  setupCarousel('projects-carousel', 'carousel-prev', 'carousel-next');
+  setupCarousel('certificates-carousel', 'cert-carousel-prev', 'cert-carousel-next');
 
   // =========================================================================
-  // 7. Project Detail Modal (Berburu Bola Naga, Ngawi Fighter & Web Agensi)
+  // 7. Project Detail Modal & Certificate View Modal
   // =========================================================================
   const PROJECT_DATA = {
     berburu: {
@@ -781,8 +814,57 @@ document.addEventListener('DOMContentLoaded', () => {
   modal?.addEventListener('click', (e) => {
     if (e.target === modal) closeModal();
   });
+
+  // Certificate Modal
+  const CERT_DATA = {
+    manajemenProyek: {
+      img: 'assets/Belajar-Manajemen-Proyek.png',
+      titleKey: 'cert.manajemenTitle',
+      descKey: 'cert.manajemenDesc',
+    },
+  };
+
+  const certModal = document.getElementById('cert-modal');
+  const modalCertImg = document.getElementById('modal-cert-img');
+  const modalCertTitle = document.getElementById('modal-cert-title');
+  const modalCertDesc = document.getElementById('modal-cert-desc');
+  const modalCertOpenFull = document.getElementById('modal-cert-open-full');
+  const closeCertModalBtn = document.getElementById('close-cert-modal');
+
+  const closeCertModal = () => {
+    certModal?.classList.add('hidden');
+    certModal?.classList.remove('flex');
+  };
+
+  document.querySelectorAll('[data-cert-detail]').forEach((trigger) => {
+    trigger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const key = trigger.dataset.certDetail || 'manajemenProyek';
+      const data = CERT_DATA[key] || CERT_DATA.manajemenProyek;
+
+      if (modalCertImg) {
+        modalCertImg.src = data.img;
+        modalCertImg.alt = translations[currentLang][data.titleKey] || 'Certificate';
+      }
+      if (modalCertTitle) modalCertTitle.textContent = translations[currentLang][data.titleKey] || '';
+      if (modalCertDesc) modalCertDesc.textContent = translations[currentLang][data.descKey] || '';
+      if (modalCertOpenFull) modalCertOpenFull.href = data.img;
+
+      certModal?.classList.remove('hidden');
+      certModal?.classList.add('flex');
+    });
+  });
+
+  closeCertModalBtn?.addEventListener('click', closeCertModal);
+  certModal?.addEventListener('click', (e) => {
+    if (e.target === certModal) closeCertModal();
+  });
+
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closeModal();
+    if (e.key === 'Escape') {
+      closeModal();
+      closeCertModal();
+    }
   });
 
   // =========================================================================
