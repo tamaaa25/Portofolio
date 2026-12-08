@@ -436,7 +436,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // =========================================================================
   // 4. Adaptive Navbar + Cursor-Tracked Zoom-Through "PORTFOLIO" Transition
-  //    (Tanpa layar putih transparan — huruf putih membesar menembus layar!)
   // =========================================================================
   const navbar = document.getElementById('navbar');
   const navIndicator = document.getElementById('nav-indicator');
@@ -446,7 +445,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const zoomWrapper = document.getElementById('portfolio-zoom-wrapper');
   const zoomText = document.getElementById('portfolio-zoom-text');
 
-  // Tracking posisi kursor terhadap kata "PORTFOLIO"
   let targetOriginX = 50;
   let targetOriginY = 50;
   let smoothOriginX = 50;
@@ -681,7 +679,6 @@ document.addEventListener('DOMContentLoaded', () => {
   });
   requestAnimationFrame(positionTabIndicator);
 
-  // Helper untuk Carousel Arrows & Drag-to-Scroll (Projects & Certificates)
   const setupCarousel = (trackId, prevId, nextId) => {
     const track = document.getElementById(trackId);
     const prev = document.getElementById(prevId);
@@ -883,14 +880,21 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // =========================================================================
-  // 9. Interactive Comments Section (0 comments initially + localStorage)
+  // 9. Real-Time Comments Section (Supabase)
   // =========================================================================
-  const STORAGE_KEY = 'agil_portfolio_comments_v2';
-  let comments = [];
-  try {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved) comments = JSON.parse(saved);
-  } catch (_) {}
+  // GANTI 2 BARIS DI BAWAH INI DENGAN PROJECT URL & PUBLISHABLE/ANON KEY KAMU
+  const SUPABASE_URL = 'https://mrfvkmoetuocbjwqvewv.supabase.co/rest/v1/';
+  const SUPABASE_ANON_KEY = 'sb_publishable_BwquQVgN3orvzmY_CPIt7w_veudTQ4T';
+
+  const isSupabaseConfigured =
+    SUPABASE_URL.startsWith('https://') &&
+    !SUPABASE_URL.includes('GANTI_DENGAN') &&
+    !SUPABASE_ANON_KEY.includes('GANTI_DENGAN');
+
+  const supabaseClient =
+    isSupabaseConfigured && window.supabase
+      ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+      : null;
 
   const commentsList = document.getElementById('comments-list');
   const commentCount = document.getElementById('comment-count');
@@ -899,21 +903,31 @@ document.addEventListener('DOMContentLoaded', () => {
   const photoPreview = document.getElementById('comment-photo-preview');
   const photoLabel = document.getElementById('comment-photo-label');
   let pendingAvatarDataUrl = '';
+  let commentsData = [];
+
+  const formatCommentDate = (isoString) => {
+    const dateObj = isoString ? new Date(isoString) : new Date();
+    return dateObj.toLocaleDateString('id-ID', {
+      day: 'numeric',
+      month: 'short',
+      year: 'numeric',
+    });
+  };
 
   const renderComments = () => {
     if (!commentsList || !commentCount) return;
-    commentCount.textContent = String(comments.length);
+    commentCount.textContent = String(commentsData.length);
     commentsList.innerHTML = '';
 
-    comments.forEach((c) => {
+    commentsData.forEach((c) => {
       const item = document.createElement('div');
       item.className = 'p-4 rounded-2xl bg-slate-50/90 border border-slate-200/70 flex items-start gap-3.5';
 
       const avatarWrap = document.createElement('div');
       avatarWrap.className = 'w-10 h-10 rounded-full bg-blue-600/15 text-blue-700 font-bold text-sm flex items-center justify-center shrink-0 overflow-hidden';
-      if (c.avatar) {
+      if (c.avatar_url) {
         const img = document.createElement('img');
-        img.src = c.avatar;
+        img.src = c.avatar_url;
         img.alt = c.name;
         img.className = 'w-full h-full object-cover';
         avatarWrap.appendChild(img);
@@ -933,17 +947,50 @@ document.addEventListener('DOMContentLoaded', () => {
 
       const dateEl = document.createElement('span');
       dateEl.className = 'text-[11px] text-slate-400 font-mono shrink-0';
-      dateEl.textContent = c.date;
+      dateEl.textContent = formatCommentDate(c.created_at);
 
       const textEl = document.createElement('p');
       textEl.className = 'text-xs sm:text-sm text-slate-600 mt-1 break-words';
-      textEl.textContent = c.text;
+      textEl.textContent = c.message;
 
       topRow.append(nameEl, dateEl);
       body.append(topRow, textEl);
       item.append(avatarWrap, body);
       commentsList.appendChild(item);
     });
+  };
+
+  const loadInitialComments = async () => {
+    if (!supabaseClient) return;
+    const { data, error } = await supabaseClient
+      .from('comments')
+      .select('*')
+      .order('created_at', { ascending: false });
+
+    if (!error && Array.isArray(data)) {
+      commentsData = data;
+      renderComments();
+    }
+  };
+
+  const subscribeRealtimeComments = () => {
+    if (!supabaseClient) return;
+    supabaseClient
+      .channel('public:comments')
+      .on(
+        'postgres_changes',
+        { event: 'INSERT', schema: 'public', table: 'comments' },
+        (payload) => {
+          const incoming = payload.new;
+          if (!incoming) return;
+          const alreadyExists = commentsData.some((item) => item.id === incoming.id);
+          if (!alreadyExists) {
+            commentsData.unshift(incoming);
+            renderComments();
+          }
+        }
+      )
+      .subscribe();
   };
 
   photoInput?.addEventListener('change', (e) => {
@@ -966,30 +1013,55 @@ document.addEventListener('DOMContentLoaded', () => {
     reader.readAsDataURL(file);
   });
 
-  commentForm?.addEventListener('submit', (e) => {
+  commentForm?.addEventListener('submit', async (e) => {
     e.preventDefault();
     const nameInput = document.getElementById('comment-name');
     const textInput = document.getElementById('comment-text');
+    const submitBtn = commentForm.querySelector('button[type="submit"]');
     const name = nameInput?.value.trim();
-    const text = textInput?.value.trim();
-    if (!name || !text) return;
+    const message = textInput?.value.trim();
+    if (!name || !message) return;
 
-    const now = new Date();
-    const dateStr = now.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
-    comments.unshift({ name, date: dateStr, text, avatar: pendingAvatarDataUrl });
+    if (!supabaseClient) {
+      alert('Isi SUPABASE_URL dan SUPABASE_ANON_KEY di script.js terlebih dahulu.');
+      return;
+    }
 
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(comments));
-    } catch (_) {}
+    if (submitBtn) submitBtn.disabled = true;
 
-    renderComments();
+    const { data, error } = await supabaseClient
+      .from('comments')
+      .insert([
+        {
+          name,
+          message,
+          avatar_url: pendingAvatarDataUrl || null,
+        },
+      ])
+      .select()
+      .single();
+
+    if (submitBtn) submitBtn.disabled = false;
+
+    if (error) {
+      console.error('Supabase insert error:', error);
+      alert('Gagal mengirim komentar. Pastikan tabel comments dan policy sudah aktif.');
+      return;
+    }
+
+    if (data && !commentsData.some((item) => item.id === data.id)) {
+      commentsData.unshift(data);
+      renderComments();
+    }
+
     commentForm.reset();
     pendingAvatarDataUrl = '';
     photoPreview?.classList.add('hidden');
     if (photoLabel) photoLabel.textContent = translations[currentLang]['comments.photoChoose'];
   });
 
-  renderComments();
+  loadInitialComments();
+  subscribeRealtimeComments();
 
   // =========================================================================
   // 10. Scroll Reveal Observer
