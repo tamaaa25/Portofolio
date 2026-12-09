@@ -744,7 +744,7 @@ document.addEventListener('DOMContentLoaded', () => {
         { text: 'PAUD', cls: 'bg-blue-500/15 text-blue-800' },
       ],
       descKey: 'project.modalDesc',
-      link: '[https://scratch.mit.edu/projects/1375821049](https://scratch.mit.edu/projects/1375821049)',
+      link: 'https://scratch.mit.edu/projects/1375821049',
       linkLabel: 'Scratch (Berburu Bola Naga)',
     },
     ngawi: {
@@ -755,7 +755,7 @@ document.addEventListener('DOMContentLoaded', () => {
         { text: 'Action', cls: 'bg-indigo-500/15 text-indigo-800' },
       ],
       descKey: 'project.ngawiModalDesc',
-      link: '[https://scratch.mit.edu/projects/1397618176](https://scratch.mit.edu/projects/1397618176)',
+      link: 'https://scratch.mit.edu/projects/1397618176',
       linkLabel: 'Scratch (Ngawi Fighter)',
     },
     webAgensi: {
@@ -897,7 +897,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // =========================================================================
   // 9. Real-Time Comments Section (Supabase)
   // =========================================================================
-  const SUPABASE_URL = '[https://mrfvkmoetuocbjwqvewv.supabase.co](https://mrfvkmoetuocbjwqvewv.supabase.co)';
+  const SUPABASE_URL = 'https://mrfvkmoetuocbjwqvewv.supabase.co';
   const SUPABASE_ANON_KEY = 'sb_publishable_BwquQVgN3orvzmY_CPIt7w_veudTQ4T';
 
   const isSupabaseConfigured =
