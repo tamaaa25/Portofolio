@@ -5,33 +5,37 @@ lucide.createIcons();
 // =========================================================================
 const translations = {
   id: {
-    'nav.about': 'About',
-    'nav.portfolio': 'Portfolio',
-    'nav.contact': 'Contact',
-    'hero.greeting': "Hi, I'm",
+    'nav.about': 'Tentang',
+    'nav.portfolio': 'Portofolio',
+    'nav.contact': 'Kontak',
+    'hero.greeting': 'Halo, Saya',
     'hero.bio': 'Saya merupakan siswa Pengembangan Perangkat Lunak dan Gim di SMKN 2 Banjarmasin yang memiliki ketertarikan pada pengembangan website, pemrograman, desain digital, dan pembuatan game interaktif. Saya senang mempelajari teknologi baru serta mengembangkan ide menjadi karya digital.',
-    'hero.ctaContact': 'Hubungi Saya',
-    'hero.ctaProjects': 'View Projects',
-    'edu.title': 'Education',
+    'hero.ctaCv': 'Lihat CV',
+    'hero.ctaProjects': 'Lihat Proyek',
+    'edu.title': 'Pendidikan',
     'edu.period': '2024 – Sekarang',
     'edu.majorDesc': 'Pengembangan Perangkat Lunak dan Gim',
-    'skills.title': 'Skills',
+    'skills.title': 'Keahlian',
     'skills.gameDev': 'Pengembangan Game',
     'skills.vscode': 'VS Code',
     'skills.teamwork': 'Komunikasi & Kerja Sama Tim',
     'skills.timeManagement': 'Manajemen Waktu',
     'skills.gitGithub': 'Git & GitHub',
-    'tabs.projects': 'Projects',
-    'tabs.certificates': 'Certificates',
-    'tabs.awards': 'Awards',
+    'folder.open': 'Buka Folder',
+    'folder.exploreProjects': 'Lihat Semua Proyek',
+    'folder.exploreCertificates': 'Lihat Semua Sertifikat',
+    'tabs.projects': 'Proyek',
+    'tabs.certificates': 'Sertifikat',
+    'tabs.awards': 'Penghargaan',
     'project.desc': 'Game edukasi untuk anak PAUD yang bertujuan mengenalkan angka 1 sampai 7.',
     'project.modalDesc': 'Game edukasi untuk anak PAUD yang bertujuan mengenalkan angka 1 sampai 7 melalui mekanik permainan interaktif dan menyenangkan.',
     'project.ngawiDesc': 'Project ini dikembangkan bersama Claude sebagai bagian dari proses pengembangan dan eksplorasi ide.',
     'project.ngawiModalDesc': 'Project ini dikembangkan bersama Claude sebagai bagian dari proses pengembangan dan eksplorasi ide.',
     'project.webAgensiDesc': 'Website latihan untuk belajar HTML yang masih berjalan lokal dan belum di-hosting.',
     'project.webAgensiModalDesc': 'Website latihan untuk belajar HTML yang dibuat sebagai wadah eksperimen struktur halaman dan tampilan; saat ini masih lokal dan belum di-hosting.',
-    'project.details': 'Details',
-    'cert.view': 'View Certificate',
+    'project.details': 'Detail',
+    'cert.badge': 'Sertifikat',
+    'cert.view': 'Lihat Sertifikat',
     'cert.openFull': 'Buka Gambar Penuh',
     'cert.manajemenTitle': 'Belajar Manajemen Proyek',
     'cert.manajemenDesc': 'Sertifikat kelulusan kelas Belajar Manajemen Proyek.',
@@ -40,6 +44,7 @@ const translations = {
     'contact.heading': 'Hubungi Saya',
     'contact.title': 'Hubungi',
     'contact.subtitle': 'Ada yang mau didiskusikan? Langsung kirim pesan aja ya..!',
+    'contact.findMe': 'Temukan Saya',
     'form.name': 'Nama',
     'form.namePlaceholder': 'Nama Anda',
     'form.emailPlaceholder': 'Email Anda',
@@ -52,7 +57,7 @@ const translations = {
     'comments.commentLabel': 'Komentar',
     'comments.textPlaceholder': 'Tulis komentar kamu di sini...',
     'comments.photoLabel': 'Foto Profil (opsional)',
-    'comments.photoChoose': 'Choose Profile Photo',
+    'comments.photoChoose': 'Pilih Foto Profil',
     'comments.maxSize': 'Maksimal ukuran file 5MB',
     'comments.submit': 'Kirim Komentar',
     'comments.listTitle': 'Komentar',
@@ -63,7 +68,7 @@ const translations = {
     'nav.contact': 'Contact',
     'hero.greeting': "Hi, I'm",
     'hero.bio': 'I am a Software and Game Development student at SMKN 2 Banjarmasin with an interest in web development, programming, digital design, and interactive game creation. I enjoy learning new technologies and turning ideas into digital works.',
-    'hero.ctaContact': 'Contact Me',
+    'hero.ctaCv': 'View CV',
     'hero.ctaProjects': 'View Projects',
     'edu.title': 'Education',
     'edu.period': '2024 – Present',
@@ -74,6 +79,9 @@ const translations = {
     'skills.teamwork': 'Communication & Teamwork',
     'skills.timeManagement': 'Time Management',
     'skills.gitGithub': 'Git & GitHub',
+    'folder.open': 'Open Folder',
+    'folder.exploreProjects': 'Explore All Projects',
+    'folder.exploreCertificates': 'Explore All Certificates',
     'tabs.projects': 'Projects',
     'tabs.certificates': 'Certificates',
     'tabs.awards': 'Awards',
@@ -84,6 +92,7 @@ const translations = {
     'project.webAgensiDesc': 'A practice website for learning HTML that currently runs locally and has not been hosted yet.',
     'project.webAgensiModalDesc': 'A practice website built to learn HTML page structure and layout; currently local and not yet hosted online.',
     'project.details': 'Details',
+    'cert.badge': 'Certificate',
     'cert.view': 'View Certificate',
     'cert.openFull': 'Open Full Image',
     'cert.manajemenTitle': 'Belajar Manajemen Proyek',
@@ -93,6 +102,7 @@ const translations = {
     'contact.heading': 'Contact Me',
     'contact.title': 'Contact',
     'contact.subtitle': 'Have something to discuss? Feel free to send a message!',
+    'contact.findMe': 'Find Me',
     'form.name': 'Name',
     'form.namePlaceholder': 'Your Name',
     'form.emailPlaceholder': 'Your Email',
@@ -406,6 +416,8 @@ document.addEventListener('DOMContentLoaded', () => {
   let currentLang = 'id';
   const langToggleBtn = document.getElementById('lang-toggle-btn');
   const langLabel = document.getElementById('lang-label');
+  const photoInput = document.getElementById('comment-photo');
+  const photoLabel = document.getElementById('comment-photo-label');
 
   const applyLanguage = (lang) => {
     currentLang = lang;
@@ -415,6 +427,9 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('[data-i18n]').forEach((el) => {
       const key = el.dataset.i18n;
       if (translations[lang][key]) {
+        if (key === 'comments.photoChoose' && photoInput?.files?.length) {
+          return;
+        }
         el.textContent = translations[lang][key];
       }
     });
@@ -729,7 +744,7 @@ document.addEventListener('DOMContentLoaded', () => {
         { text: 'PAUD', cls: 'bg-blue-500/15 text-blue-800' },
       ],
       descKey: 'project.modalDesc',
-      link: 'https://scratch.mit.edu/projects/1375821049',
+      link: '[https://scratch.mit.edu/projects/1375821049](https://scratch.mit.edu/projects/1375821049)',
       linkLabel: 'Scratch (Berburu Bola Naga)',
     },
     ngawi: {
@@ -740,7 +755,7 @@ document.addEventListener('DOMContentLoaded', () => {
         { text: 'Action', cls: 'bg-indigo-500/15 text-indigo-800' },
       ],
       descKey: 'project.ngawiModalDesc',
-      link: 'https://scratch.mit.edu/projects/1397618176',
+      link: '[https://scratch.mit.edu/projects/1397618176](https://scratch.mit.edu/projects/1397618176)',
       linkLabel: 'Scratch (Ngawi Fighter)',
     },
     webAgensi: {
@@ -882,8 +897,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // =========================================================================
   // 9. Real-Time Comments Section (Supabase)
   // =========================================================================
-  // GANTI 2 BARIS DI BAWAH INI DENGAN PROJECT URL & PUBLISHABLE/ANON KEY KAMU
-  const SUPABASE_URL = 'https://mrfvkmoetuocbjwqvewv.supabase.co';
+  const SUPABASE_URL = '[https://mrfvkmoetuocbjwqvewv.supabase.co](https://mrfvkmoetuocbjwqvewv.supabase.co)';
   const SUPABASE_ANON_KEY = 'sb_publishable_BwquQVgN3orvzmY_CPIt7w_veudTQ4T';
 
   const isSupabaseConfigured =
@@ -899,15 +913,13 @@ document.addEventListener('DOMContentLoaded', () => {
   const commentsList = document.getElementById('comments-list');
   const commentCount = document.getElementById('comment-count');
   const commentForm = document.getElementById('comment-form');
-  const photoInput = document.getElementById('comment-photo');
   const photoPreview = document.getElementById('comment-photo-preview');
-  const photoLabel = document.getElementById('comment-photo-label');
   let pendingAvatarDataUrl = '';
   let commentsData = [];
 
   const formatCommentDate = (isoString) => {
     const dateObj = isoString ? new Date(isoString) : new Date();
-    return dateObj.toLocaleDateString('id-ID', {
+    return dateObj.toLocaleDateString(currentLang === 'id' ? 'id-ID' : 'en-US', {
       day: 'numeric',
       month: 'short',
       year: 'numeric',
@@ -997,7 +1009,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const file = e.target.files?.[0];
     if (!file) return;
     if (file.size > 5 * 1024 * 1024) {
-      alert('Max file size 5MB');
+      alert(translations[currentLang]['comments.maxSize']);
       photoInput.value = '';
       return;
     }
@@ -1079,4 +1091,26 @@ document.addEventListener('DOMContentLoaded', () => {
   );
 
   document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
-});
+// =========================================================================
+  // 11. Skills Hover Spotlight (Default Baris #1 Menyala, Ikut Kursor Saat Hover)
+  // =========================================================================
+  const skillsBox = document.getElementById('skills-scroll-box');
+  const skillRows = Array.from(document.querySelectorAll('#skills-scroll-box .skill-row'));
+
+  const setActiveSkillRow = (targetRow) => {
+    skillRows.forEach((row) => {
+      row.classList.toggle('is-spotlight', row === targetRow);
+    });
+  };
+
+  if (skillsBox && skillRows.length > 0) {
+    setActiveSkillRow(skillRows[0]);
+
+    skillRows.forEach((row) => {
+      row.addEventListener('pointerenter', () => setActiveSkillRow(row));
+    });
+
+    skillsBox.addEventListener('pointerleave', () => {
+      setActiveSkillRow(skillRows[0]);
+    });
+  }});

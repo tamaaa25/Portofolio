@@ -673,24 +673,22 @@ body {
   display: none;
 }
 
-/* Kartu Besar Galeri Project & Certificate (Mirip Referensi) */
+/* Wadah Kartu Galeri Project & Certificate Putih Murni (#ffffff) */
 .portfolio-gallery-card {
-  background: rgba(241, 245, 249, 0.92);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(203, 213, 225, 0.75);
+  background: #ffffff;
+  border: 1px solid rgba(226, 232, 240, 0.95);
   box-shadow:
-    0 16px 36px -14px rgba(15, 23, 42, 0.14),
-    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    0 16px 36px -14px rgba(15, 23, 42, 0.12),
+    0 4px 12px -4px rgba(15, 23, 42, 0.05);
   transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease;
 }
 
 .portfolio-gallery-card:hover {
   transform: translateY(-4px);
-  border-color: rgba(148, 163, 184, 0.85);
+  border-color: rgba(203, 213, 225, 1);
   box-shadow:
-    0 24px 46px -14px rgba(15, 23, 42, 0.2),
-    inset 0 1px 0 rgba(255, 255, 255, 1);
+    0 24px 46px -14px rgba(15, 23, 42, 0.18),
+    0 8px 20px -6px rgba(15, 23, 42, 0.08);
 }
 
 .carousel-arrow {
@@ -728,7 +726,7 @@ body {
 .zone-light [data-glow]::after {
   background: radial-gradient(
     200px circle at var(--gx, 50%) var(--gy, 50%),
-    rgba(37, 99, 235, 0.1),
+    rgba(37, 99, 235, 0.08),
     transparent 70%
   );
 }
@@ -809,4 +807,82 @@ body {
 .folder-3d.is-open .folder-paper-single {
   transform: translate(0px, -52px) rotate(2deg) scale(1.05);
   box-shadow: 0 26px 44px rgba(0, 0, 0, 0.68);
+}
+/* ==========================================================================
+   Skills 3-Item Scrollable Viewport + Spotlight Dim/Glow + Dotted Divider
+   ========================================================================== */
+.skills-scroll-viewport {
+  max-height: 204px; /* Pas menampilkan 3 item */
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.25) transparent;
+}
+
+.skills-scroll-viewport::-webkit-scrollbar {
+  width: 4px;
+}
+
+.skills-scroll-viewport::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.skills-scroll-viewport::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.25);
+  border-radius: 9999px;
+}
+
+/* Default redup untuk baris yang tidak aktif */
+.skill-row {
+  opacity: 0.42;
+  transition:
+    opacity 0.28s ease,
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.25s ease;
+}
+
+/* Baris yang menyala (nomor 1 saat diam, atau baris yang terkena kursor) */
+.skill-row.is-spotlight {
+  opacity: 1;
+  background: rgba(22, 33, 58, 0.72);
+  border-color: rgba(255, 255, 255, 0.22);
+  transform: translateX(3px);
+}
+
+.skill-row.is-spotlight .ref-timeline-num {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: #090d16;
+  box-shadow: 0 0 22px rgba(255, 255, 255, 0.55);
+}
+
+/* Pembatas titik-titik di bawah daftar skill */
+.skills-dotted-divider {
+  width: 110px;
+  height: 2px;
+  margin: 14px auto 0;
+  background-image: radial-gradient(circle, rgba(203, 213, 225, 0.5) 1.5px, transparent 1.6px);
+  background-size: 9px 3px;
+  background-repeat: repeat-x;
+}
+
+/* ==========================================================================
+   Daftar Komentar Sejajar Find Me & Scrollable Rapi (Seperti Video 2)
+   ========================================================================== */
+.comments-scroll-area {
+  max-height: 270px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.45) transparent;
+}
+
+.comments-scroll-area::-webkit-scrollbar {
+  width: 5px;
+}
+
+.comments-scroll-area::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.comments-scroll-area::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.45);
+  border-radius: 9999px;
 }
