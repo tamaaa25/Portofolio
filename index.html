@@ -325,16 +325,22 @@
       <!-- 3D Interactive Folder Row -->
       <div class="reveal grid grid-cols-1 md:grid-cols-3 gap-8 pt-10">
 
-        <!-- Folder 1: Projects (3 items) -->
+        <!-- Folder 1: Projects (3 items: Belakang = Web Agensi, Tengah = Berburu Bola Naga, Depan = Ngawi Fighter) -->
         <div class="folder-item-shell relative">
           <div class="folder-3d group text-left" data-folder="projects" data-glow>
             <div class="folder-tab"></div>
             <div class="folder-back">
               <div class="folder-papers">
-                <div class="folder-paper-card folder-paper-left">
+                <!-- Paling Belakang: Web Agensi -->
+                <div class="folder-paper-card folder-paper-back">
+                  <img src="assets/web-agensi.jpg" alt="Web Agensi" class="w-full h-full object-cover object-top" />
+                </div>
+                <!-- Tengah: Berburu Bola Naga -->
+                <div class="folder-paper-card folder-paper-mid">
                   <img src="assets/berburu-bola-naga.jpg" alt="Berburu Bola Naga" class="w-full h-full object-cover object-top" />
                 </div>
-                <div class="folder-paper-card folder-paper-right">
+                <!-- Paling Depan: Ngawi Fighter -->
+                <div class="folder-paper-card folder-paper-front">
                   <img src="assets/ngawi-fighter.png" alt="Ngawi Fighter" class="w-full h-full object-cover object-top" />
                 </div>
               </div>
@@ -452,107 +458,104 @@
   <div class="zone-light relative z-10 text-slate-900 pt-10 pb-16 space-y-28">
 
     <!-- SECTION: PORTFOLIO -->
-    <section id="portfolio" class="scroll-mt-28 max-w-6xl mx-auto px-5 sm:px-8 lg:px-10 space-y-10">
-      <h2 class="reveal text-4xl sm:text-5xl font-black text-slate-900 text-center tracking-tight" data-i18n="nav.portfolio">Portfolio</h2>
+    <section id="portfolio" class="scroll-mt-28 w-full space-y-10">
+      <div class="max-w-4xl mx-auto px-5 sm:px-8 space-y-8">
+        <h2 class="reveal text-4xl sm:text-5xl font-black text-slate-900 text-center tracking-tight" data-i18n="nav.portfolio">Portofolio</h2>
 
-      <!-- Large Rounded-Corner Card Tabs (Projects | Certificates | Awards) -->
-      <div class="reveal">
-        <div id="portfolio-tablist" class="portfolio-card-tabs relative grid grid-cols-3 p-2 rounded-2xl bg-white/95 backdrop-blur-md border border-slate-200/90 shadow-xl shadow-slate-900/5" role="tablist">
-          <div id="tab-indicator" class="tab-indicator" aria-hidden="true"></div>
+        <!-- Large Rounded-Corner Card Tabs (Projects | Certificates | Awards) -->
+        <div class="reveal">
+          <div id="portfolio-tablist" class="portfolio-card-tabs relative grid grid-cols-3 p-2 rounded-2xl bg-white/95 backdrop-blur-md border border-slate-200/90 shadow-xl shadow-slate-900/5" role="tablist">
+            <div id="tab-indicator" class="tab-indicator" aria-hidden="true"></div>
 
-          <button type="button" role="tab" aria-selected="true" data-tab="projects" class="tab-btn active relative z-10 py-4 sm:py-5 px-3 rounded-xl flex flex-col items-center justify-center gap-1.5 text-xs sm:text-sm font-bold text-white transition">
-            <i data-lucide="code-2" class="w-5 h-5"></i>
-            <span data-i18n="tabs.projects">Projects</span>
-          </button>
+            <button type="button" role="tab" aria-selected="true" data-tab="projects" class="tab-btn active relative z-10 py-4 sm:py-5 px-3 rounded-xl flex flex-col items-center justify-center gap-1.5 text-xs sm:text-sm font-bold text-white transition">
+              <i data-lucide="code-2" class="w-5 h-5"></i>
+              <span data-i18n="tabs.projects">Projects</span>
+            </button>
 
-          <button type="button" role="tab" aria-selected="false" data-tab="certificates" class="tab-btn tab-btn-divider relative z-10 py-4 sm:py-5 px-3 rounded-xl flex flex-col items-center justify-center gap-1.5 text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 transition">
-            <i data-lucide="award" class="w-5 h-5"></i>
-            <span data-i18n="tabs.certificates">Certificates</span>
-          </button>
+            <button type="button" role="tab" aria-selected="false" data-tab="certificates" class="tab-btn tab-btn-divider relative z-10 py-4 sm:py-5 px-3 rounded-xl flex flex-col items-center justify-center gap-1.5 text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 transition">
+              <i data-lucide="award" class="w-5 h-5"></i>
+              <span data-i18n="tabs.certificates">Certificates</span>
+            </button>
 
-          <button type="button" role="tab" aria-selected="false" data-tab="awards" class="tab-btn tab-btn-divider relative z-10 py-4 sm:py-5 px-3 rounded-xl flex flex-col items-center justify-center gap-1.5 text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 transition">
-            <i data-lucide="trophy" class="w-5 h-5"></i>
-            <span data-i18n="tabs.awards">Awards</span>
-          </button>
+            <button type="button" role="tab" aria-selected="false" data-tab="awards" class="tab-btn tab-btn-divider relative z-10 py-4 sm:py-5 px-3 rounded-xl flex flex-col items-center justify-center gap-1.5 text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 transition">
+              <i data-lucide="trophy" class="w-5 h-5"></i>
+              <span data-i18n="tabs.awards">Awards</span>
+            </button>
+          </div>
         </div>
       </div>
 
-      <!-- Tab Panel: Projects Carousel -->
-      <div id="tab-projects" class="tab-panel">
-        <div class="carousel-shell relative flex items-center">
-          <button type="button" id="carousel-prev" aria-label="Previous project" class="carousel-arrow hidden sm:flex items-center justify-center w-11 h-11 rounded-full bg-white/95 border border-slate-200 text-slate-700 hover:text-blue-600 hover:border-blue-300 shadow-lg shadow-slate-900/10 transition shrink-0 z-10">
+      <!-- Tab Panel: Projects Carousel (Diperbesar +25%) -->
+      <div id="tab-projects" class="tab-panel relative w-full">
+        <div class="carousel-shell relative w-full">
+          <!-- Tombol Panah Kiri di Pinggir Layar -->
+          <button type="button" id="carousel-prev" aria-label="Previous project" class="carousel-arrow hidden sm:flex items-center justify-center w-11 h-11 rounded-full bg-blue-600 hover:bg-blue-500 text-white shadow-xl shadow-blue-600/35 transition absolute left-4 lg:left-7 top-1/2 -translate-y-1/2 z-20">
             <i data-lucide="chevron-left" class="w-5 h-5"></i>
           </button>
 
-          <div id="projects-carousel" class="carousel-track flex gap-6 overflow-x-auto scroll-smooth snap-x snap-mandatory py-3 px-1 sm:px-4 w-full cursor-grab active:cursor-grabbing justify-start">
-            <!-- Project 1: Berburu Bola Naga -->
-            <article data-glow class="carousel-card snap-center bento-card-light rounded-3xl overflow-hidden flex flex-col shrink-0 w-full sm:w-[400px] md:w-[420px]">
-              <div class="aspect-[16/10] bg-slate-900 overflow-hidden">
-                <img src="assets/berburu-bola-naga.jpg" alt="Berburu Bola Naga" class="w-full h-full object-cover transition duration-500 hover:scale-105" draggable="false" />
-              </div>
-              <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between space-y-5">
-                <div class="space-y-2">
-                  <div class="flex items-center gap-2">
-                    <span class="px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-800 text-[11px] font-semibold">Scratch</span>
-                    <span class="px-2.5 py-0.5 rounded-full bg-blue-500/10 text-blue-700 text-[11px] font-semibold">PAUD</span>
-                  </div>
-                  <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">Berburu Bola Naga</h3>
-                  <p class="text-sm text-slate-600 leading-relaxed" data-i18n="project.desc">
-                    Game edukasi untuk anak PAUD yang bertujuan mengenalkan angka 1 sampai 7.
-                  </p>
-                </div>
-                <div>
-                  <button type="button" data-project-detail="berburu" class="open-project-modal-btn inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs sm:text-sm font-semibold shadow-md shadow-blue-600/25 transition">
-                    <span data-i18n="project.details">Details</span>
-                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
-                  </button>
+          <div id="projects-carousel" class="carousel-track flex gap-7 overflow-x-auto scroll-smooth snap-x snap-mandatory py-6 pl-6 pr-6 sm:pl-16 sm:pr-16 lg:pl-24 lg:pr-24 w-full cursor-grab active:cursor-grabbing justify-start">
+            <!-- Project 1: Web Agensi -->
+            <article data-glow class="carousel-card snap-start portfolio-gallery-card rounded-2xl overflow-hidden flex flex-col shrink-0 w-[86%] sm:w-[48%] lg:w-[41%] max-w-[540px]">
+              <div class="p-4 pb-0">
+                <div class="h-48 sm:h-52 lg:h-[235px] rounded-xl bg-slate-900 overflow-hidden border border-slate-200/80 shadow-inner">
+                  <img src="assets/web-agensi.jpg" alt="Web Agensi" class="w-full h-full object-cover transition duration-500 hover:scale-105" draggable="false" />
                 </div>
               </div>
-            </article>
-
-            <!-- Project 2: Ngawi Fighter -->
-            <article data-glow class="carousel-card snap-center bento-card-light rounded-3xl overflow-hidden flex flex-col shrink-0 w-full sm:w-[400px] md:w-[420px]">
-              <div class="aspect-[16/10] bg-slate-900 overflow-hidden">
-                <img src="assets/ngawi-fighter.png" alt="Ngawi Fighter" class="w-full h-full object-cover transition duration-500 hover:scale-105" draggable="false" />
-              </div>
-              <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between space-y-5">
-                <div class="space-y-2">
-                  <div class="flex items-center gap-2">
-                    <span class="px-2.5 py-0.5 rounded-full bg-blue-500/15 text-blue-800 text-[11px] font-semibold">Game</span>
-                    <span class="px-2.5 py-0.5 rounded-full bg-indigo-500/10 text-indigo-700 text-[11px] font-semibold">Action</span>
-                  </div>
-                  <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">Ngawi Fighter</h3>
-                  <p class="text-sm text-slate-600 leading-relaxed" data-i18n="project.ngawiDesc">
-                    Project ini dikembangkan bersama Claude sebagai bagian dari proses pengembangan dan eksplorasi ide.
-                  </p>
-                </div>
-                <div>
-                  <button type="button" data-project-detail="ngawi" class="open-project-modal-btn inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs sm:text-sm font-semibold shadow-md shadow-blue-600/25 transition">
-                    <span data-i18n="project.details">Details</span>
-                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
-                  </button>
-                </div>
-              </div>
-            </article>
-
-            <!-- Project 3: Web Agensi -->
-            <article data-glow class="carousel-card snap-center bento-card-light rounded-3xl overflow-hidden flex flex-col shrink-0 w-full sm:w-[400px] md:w-[420px]">
-              <div class="aspect-[16/10] bg-slate-900 overflow-hidden">
-                <img src="assets/web-agensi.jpg" alt="Web Agensi" class="w-full h-full object-cover transition duration-500 hover:scale-105" draggable="false" />
-              </div>
-              <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between space-y-5">
-                <div class="space-y-2">
-                  <div class="flex items-center gap-2">
-                    <span class="px-2.5 py-0.5 rounded-full bg-orange-500/15 text-orange-800 text-[11px] font-semibold">HTML</span>
-                    <span class="px-2.5 py-0.5 rounded-full bg-slate-500/15 text-slate-700 text-[11px] font-semibold">Local</span>
-                  </div>
-                  <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">Web Agensi</h3>
-                  <p class="text-sm text-slate-600 leading-relaxed" data-i18n="project.webAgensiDesc">
+              <div class="p-6 pt-5 flex-1 flex flex-col justify-between space-y-4">
+                <div class="space-y-1.5">
+                  <h3 class="text-xl font-extrabold text-slate-900 tracking-tight">Web Agensi</h3>
+                  <p class="text-xs sm:text-sm text-slate-500 leading-relaxed line-clamp-2" data-i18n="project.webAgensiDesc">
                     Website latihan untuk belajar HTML yang masih berjalan lokal dan belum di-hosting.
                   </p>
                 </div>
                 <div>
-                  <button type="button" data-project-detail="webAgensi" class="open-project-modal-btn inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs sm:text-sm font-semibold shadow-md shadow-blue-600/25 transition">
+                  <button type="button" data-project-detail="webAgensi" class="open-project-modal-btn inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-blue-600 hover:bg-blue-500 text-white text-xs sm:text-sm font-semibold shadow-md shadow-blue-600/25 transition">
+                    <span data-i18n="project.details">Details</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Project 2: Berburu Bola Naga -->
+            <article data-glow class="carousel-card snap-start portfolio-gallery-card rounded-2xl overflow-hidden flex flex-col shrink-0 w-[86%] sm:w-[48%] lg:w-[41%] max-w-[540px]">
+              <div class="p-4 pb-0">
+                <div class="h-48 sm:h-52 lg:h-[235px] rounded-xl bg-slate-900 overflow-hidden border border-slate-200/80 shadow-inner">
+                  <img src="assets/berburu-bola-naga.jpg" alt="Berburu Bola Naga" class="w-full h-full object-cover transition duration-500 hover:scale-105" draggable="false" />
+                </div>
+              </div>
+              <div class="p-6 pt-5 flex-1 flex flex-col justify-between space-y-4">
+                <div class="space-y-1.5">
+                  <h3 class="text-xl font-extrabold text-slate-900 tracking-tight">Berburu Bola Naga</h3>
+                  <p class="text-xs sm:text-sm text-slate-500 leading-relaxed line-clamp-2" data-i18n="project.desc">
+                    Game edukasi untuk anak PAUD yang bertujuan mengenalkan angka 1 sampai 7.
+                  </p>
+                </div>
+                <div>
+                  <button type="button" data-project-detail="berburu" class="open-project-modal-btn inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-blue-600 hover:bg-blue-500 text-white text-xs sm:text-sm font-semibold shadow-md shadow-blue-600/25 transition">
+                    <span data-i18n="project.details">Details</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Project 3: Ngawi Fighter -->
+            <article data-glow class="carousel-card snap-start portfolio-gallery-card rounded-2xl overflow-hidden flex flex-col shrink-0 w-[86%] sm:w-[48%] lg:w-[41%] max-w-[540px]">
+              <div class="p-4 pb-0">
+                <div class="h-48 sm:h-52 lg:h-[235px] rounded-xl bg-slate-900 overflow-hidden border border-slate-200/80 shadow-inner">
+                  <img src="assets/ngawi-fighter.png" alt="Ngawi Fighter" class="w-full h-full object-cover transition duration-500 hover:scale-105" draggable="false" />
+                </div>
+              </div>
+              <div class="p-6 pt-5 flex-1 flex flex-col justify-between space-y-4">
+                <div class="space-y-1.5">
+                  <h3 class="text-xl font-extrabold text-slate-900 tracking-tight">Ngawi Fighter</h3>
+                  <p class="text-xs sm:text-sm text-slate-500 leading-relaxed line-clamp-2" data-i18n="project.ngawiDesc">
+                    Project ini dikembangkan bersama Claude sebagai bagian dari proses pengembangan dan eksplorasi ide.
+                  </p>
+                </div>
+                <div>
+                  <button type="button" data-project-detail="ngawi" class="open-project-modal-btn inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-blue-600 hover:bg-blue-500 text-white text-xs sm:text-sm font-semibold shadow-md shadow-blue-600/25 transition">
                     <span data-i18n="project.details">Details</span>
                     <i data-lucide="arrow-right" class="w-4 h-4"></i>
                   </button>
@@ -561,23 +564,25 @@
             </article>
           </div>
 
-          <button type="button" id="carousel-next" aria-label="Next project" class="carousel-arrow hidden sm:flex items-center justify-center w-11 h-11 rounded-full bg-white/95 border border-slate-200 text-slate-700 hover:text-blue-600 hover:border-blue-300 shadow-lg shadow-slate-900/10 transition shrink-0 z-10">
+          <!-- Tombol Panah Kanan di Pinggir Layar -->
+          <button type="button" id="carousel-next" aria-label="Next project" class="carousel-arrow hidden sm:flex items-center justify-center w-11 h-11 rounded-full bg-blue-600 hover:bg-blue-500 text-white shadow-xl shadow-blue-600/35 transition absolute right-4 lg:right-7 top-1/2 -translate-y-1/2 z-20">
             <i data-lucide="chevron-right" class="w-5 h-5"></i>
           </button>
         </div>
       </div>
 
-      <!-- Tab Panel: Certificates (1 item - Belajar Manajemen Proyek) -->
-      <div id="tab-certificates" class="tab-panel hidden">
-        <div class="carousel-shell relative flex items-center">
-          <button type="button" id="cert-carousel-prev" aria-label="Previous certificate" class="carousel-arrow hidden sm:flex items-center justify-center w-11 h-11 rounded-full bg-blue-600 hover:bg-blue-500 text-white shadow-lg shadow-blue-600/25 transition shrink-0 z-10">
+      <!-- Tab Panel: Certificates (Diperbesar +25% & Tanpa Duplikat) -->
+      <div id="tab-certificates" class="tab-panel hidden relative w-full">
+        <div class="carousel-shell relative w-full">
+          <!-- Tombol Panah Kiri di Pinggir Layar -->
+          <button type="button" id="cert-carousel-prev" aria-label="Previous certificate" class="carousel-arrow hidden sm:flex items-center justify-center w-11 h-11 rounded-full bg-blue-600 hover:bg-blue-500 text-white shadow-xl shadow-blue-600/35 transition absolute left-4 lg:left-7 top-1/2 -translate-y-1/2 z-20">
             <i data-lucide="chevron-left" class="w-5 h-5"></i>
           </button>
 
-          <div id="certificates-carousel" class="carousel-track flex gap-6 overflow-x-auto scroll-smooth snap-x snap-mandatory py-3 px-1 sm:px-4 w-full cursor-grab active:cursor-grabbing justify-start">
+          <div id="certificates-carousel" class="carousel-track flex gap-7 overflow-x-auto scroll-smooth snap-x snap-mandatory py-6 pl-6 pr-6 sm:pl-16 sm:pr-16 lg:pl-24 lg:pr-24 w-full cursor-grab active:cursor-grabbing justify-start">
             <!-- Certificate 1: Belajar Manajemen Proyek -->
-            <article data-glow class="cert-card group snap-center bento-card-light rounded-2xl p-3 flex flex-col shrink-0 w-full sm:w-[400px] md:w-[420px] cursor-pointer" data-cert-detail="manajemenProyek">
-              <div class="relative aspect-[16/11] rounded-xl bg-slate-100 overflow-hidden border border-slate-200/80">
+            <article data-glow class="cert-card group snap-start portfolio-gallery-card rounded-2xl p-4 flex flex-col shrink-0 w-[86%] sm:w-[48%] lg:w-[41%] max-w-[540px] cursor-pointer" data-cert-detail="manajemenProyek">
+              <div class="relative h-[300px] sm:h-[330px] lg:h-[360px] w-full rounded-xl bg-white overflow-hidden border border-slate-200/80 shadow-sm">
                 <img src="assets/Belajar-Manajemen-Proyek.png" alt="Sertifikat Belajar Manajemen Proyek" class="w-full h-full object-cover transition duration-500 group-hover:scale-[1.03]" draggable="false" />
                 <div class="cert-hover-overlay absolute inset-0 bg-slate-950/35 backdrop-blur-[2px] opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
                   <button type="button" class="open-cert-modal-btn inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-blue-600 hover:bg-blue-500 text-white text-xs sm:text-sm font-semibold shadow-lg shadow-blue-600/35 transform translate-y-2 group-hover:translate-y-0 transition-all duration-300" data-cert-detail="manajemenProyek">
@@ -589,16 +594,17 @@
             </article>
           </div>
 
-          <button type="button" id="cert-carousel-next" aria-label="Next certificate" class="carousel-arrow hidden sm:flex items-center justify-center w-11 h-11 rounded-full bg-blue-600 hover:bg-blue-500 text-white shadow-lg shadow-blue-600/25 transition shrink-0 z-10">
+          <!-- Tombol Panah Kanan di Pinggir Layar -->
+          <button type="button" id="cert-carousel-next" aria-label="Next certificate" class="carousel-arrow hidden sm:flex items-center justify-center w-11 h-11 rounded-full bg-blue-600 hover:bg-blue-500 text-white shadow-xl shadow-blue-600/35 transition absolute right-4 lg:right-7 top-1/2 -translate-y-1/2 z-20">
             <i data-lucide="chevron-right" class="w-5 h-5"></i>
           </button>
         </div>
       </div>
 
       <!-- Tab Panel: Awards (Empty State - 0 items) -->
-      <div id="tab-awards" class="tab-panel hidden">
-        <div class="empty-state bento-card-light rounded-3xl py-16 px-6 flex flex-col items-center justify-center text-center max-w-xl mx-auto">
-          <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mb-4">
+      <div id="tab-awards" class="tab-panel hidden max-w-4xl mx-auto px-5 sm:px-8">
+        <div class="empty-state portfolio-gallery-card rounded-3xl py-16 px-6 flex flex-col items-center justify-center text-center max-w-xl mx-auto">
+          <div class="w-12 h-12 rounded-2xl bg-slate-200/80 text-slate-500 flex items-center justify-center mb-4">
             <i data-lucide="trophy" class="w-6 h-6"></i>
           </div>
           <p class="text-base font-bold text-slate-700" data-i18n="empty.awards">Belum ada penghargaan</p>

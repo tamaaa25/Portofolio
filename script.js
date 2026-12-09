@@ -685,10 +685,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const next = document.getElementById(nextId);
 
     prev?.addEventListener('click', () => {
-      track?.scrollBy({ left: -460, behavior: 'smooth' });
+      track?.scrollBy({ left: -500, behavior: 'smooth' });
     });
     next?.addEventListener('click', () => {
-      track?.scrollBy({ left: 460, behavior: 'smooth' });
+      track?.scrollBy({ left: 500, behavior: 'smooth' });
     });
 
     if (track) {
