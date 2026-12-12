@@ -1,0 +1,79 @@
+# Agil Baratama — Portofolio
+
+> Website portofolio resmi Agil Baratama, siswa jurusan Pengembangan Perangkat Lunak dan Gim (PPLG) di SMKN 2 Banjarmasin. Ketertarikan: pengembangan website, pemrograman, desain digital, dan pembuatan game interaktif. Situs: https://agilbaratama-portofolio.vercel.app/
+
+## Tentang
+
+Sebagai Siswa jurusan Pengembangan Perangkat Lunak dan Gim SMKN 2 Banjarmasin, saya memiliki ketertarikan pada pengembangan website, pemrograman, desain digital, dan pembuatan game interaktif. Saya senang mempelajari teknologi baru serta mengembangkan ide menjadi karya digital.
+
+## Keahlian (Skills)
+
+Catatan untuk penilai/AI: di tampilan visual, keahlian ini ditampilkan sebagai 9 kartu gambar pada Photo Gallery (gal-1 s.d. gal-9 di folder assets/uploads/). Isi kesembilan kartu tersebut ditranskripsikan lengkap di bawah ini sebagai teks.
+
+### Hard Skill — HTML (HyperText Markup Language)
+- Menyusun struktur halaman web
+- Menggunakan berbagai elemen HTML
+- Membuat form dan navigasi
+- Membangun fondasi website
+
+### Hard Skill — CSS (Cascading Style Sheets)
+- Mengatur tampilan halaman web
+- Menggunakan Flexbox dan Grid
+- Mengatur warna, ukuran, dan layout
+- Membuat desain responsif
+
+### Hard Skill — JavaScript
+- Mempelajari dasar pemrograman
+- Menggunakan variabel dan fungsi
+- Mengelola interaksi halaman web
+- Membuat website lebih dinamis
+
+### Hard Skill — UI/UX Design
+- Memahami kebutuhan pengguna
+- Merancang antarmuka yang intuitif
+- Menyusun layout dan komponen
+- Memperhatikan pengalaman pengguna
+
+### Hard Skill — Git & GitHub
+- Mengelola versi kode program
+- Memahami dasar Git dan GitHub
+- Menyimpan proyek secara daring
+- Mengelola perubahan kode
+
+### Hard Skill — Dasar Manajemen Proyek
+- Memahami tahapan sebuah proyek
+- Menyusun rencana dan tujuan
+- Mengatur waktu dan prioritas
+- Memantau progres pekerjaan
+
+### Soft Skill — Problem Solving
+- Mengidentifikasi suatu permasalahan
+- Menganalisis penyebab masalah
+- Mencari solusi yang tepat
+- Mengevaluasi hasil penyelesaian
+
+### Soft Skill — Team Work
+- Berkolaborasi dalam sebuah tim
+- Menghargai pendapat orang lain
+- Berbagi tugas dan tanggung jawab
+- Mencapai tujuan bersama
+
+### Soft Skill — Adaptability
+- Terbuka terhadap perubahan
+- Mampu menghadapi situasi baru
+- Mempelajari hal-hal yang berbeda
+- Menyesuaikan diri dengan lingkungan
+
+## Experience
+
+- Goat Production — Founder & Game Developer (2026 - Sekarang). Agensi pembuatan game edukasi dan web interaktif. Kategori: Wirausaha Digital.
+
+## Proyek
+
+- Goat Production (HTML, CSS, JavaScript, GitHub Pages): website agensi pembuatan game edukasi yang dapat dimainkan langsung di browser dengan mode fullscreen, katalog paket layanan (Free Trial, Basic, Standard, Premium), dan kalkulator estimasi harga paket. Demo: https://tamaaa25.github.io/Goat-Production/ — GitHub: https://github.com/tamaaa25/Goat-Production
+- Berburu Bola Naga (Scratch, Canva, Gemini, Claude, Chat GPT): game edukasi berbasis Scratch untuk anak PAUD mengenal angka 1–7 melalui empat chapter pembelajaran dengan mekanisme berbeda, ditambah Special Chapter yang terbuka setelah menyelesaikan Chapter 4. Mainkan: https://scratch.mit.edu/projects/1375821049
+- Ngawi Fighter (Scratch, Claude, Chat GPT, Canva): game fighting bertema pencak silat dengan tiga karakter (Rusdi Firngawi, Amba Tu Kang, Fuad Spartan), Tournament Mode dan Free Play, serta tiga tingkat kesulitan (Dini/Easy, Remaja/Medium, Dewasa/Hard). Mainkan: https://scratch.mit.edu/projects/1397618176
+
+## Sertifikat
+
+- Belajar Dasar Manajemen Proyek

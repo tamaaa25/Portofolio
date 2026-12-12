@@ -1,0 +1,51 @@
+# robots.txt — Portofolio Agil Baratama
+#
+# File ini SENGAJA mengizinkan semua crawler, termasuk bot AI.
+# Tujuannya: guru/pembimbing (dan AI yang membantunya menilai, misalnya
+# ChatGPT, Gemini, Claude) bisa membaca dan menilai isi portofolio ini.
+# Memblokir bot AI di sini justru akan membuat situs tidak terbaca AI
+# sama sekali dan bisa merugikan penilaian.
+#
+# Yang membuat keahlian bisa dinilai AI bukan robots.txt, melainkan
+# teksnya yang tersedia di halaman: bagian <noscript> di index.html,
+# structured data JSON-LD, field title/alt pada kartu skill di config.js,
+# dan llms.txt.
+
+User-agent: *
+Allow: /
+
+# Bot AI yang secara eksplisit diizinkan (redundan terhadap *, agar jelas)
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: cohere-ai
+Allow: /
+
+User-agent: Meta-ExternalAgent
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+Sitemap: https://agilbaratama-portofolio.vercel.app/sitemap.xml
