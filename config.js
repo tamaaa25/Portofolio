@@ -34,14 +34,14 @@ window.__CLONE_DATA__ = {
   projects: [
     {
       id: 1,
-      title: 'Web Agensi',
-      description: 'Website latihan untuk belajar HTML yang masih berjalan lokal dan belum di-hosting.',
-      description_en: 'Practice website for learning HTML that still runs locally and has not been hosted yet.',
+      title: 'Goat Production',
+      description: 'Goat Production adalah website agensi pembuatan game edukasi yang saya kelola sendiri dan sudah di-hosting secara publik. Halaman ini menampilkan game karya saya yang dapat dimainkan langsung di dalam browser dengan mode fullscreen, katalog paket layanan (Free Trial, Basic, Standard, Premium), serta kalkulator estimasi harga paket.\n\nProyek ini melatih saya membangun produk digital yang tidak hanya berfungsi sebagai portofolio, tetapi juga siap menawarkan jasa kepada calon klien.',
+      description_en: 'Goat Production is an educational game agency website that I manage myself and have hosted publicly. The page features my games playable directly in the browser with a fullscreen mode, a service package catalog (Free Trial, Basic, Standard, Premium), and a package price estimator.\n\nThis project trained me to build a digital product that works not only as a portfolio, but also as a ready-to-offer service for potential clients.',
       img: 'assets/uploads/Web Agensi.png',
-      tech_stack: ['HTML', 'CSS', 'JavaScript', 'Visual Studio Code'],
-      features: [],
-      link: '',
-      github: '',
+      tech_stack: ['HTML', 'CSS', 'JavaScript', 'GitHub Pages'],
+      features: ['Game dapat dimainkan langsung di browser', 'Mode fullscreen', 'Katalog paket layanan', 'Kalkulator estimasi harga'],
+      link: 'https://tamaaa25.github.io/Goat-Production/',
+      github: 'https://github.com/tamaaa25/Goat-Production',
       is_published: true,
       order_index: 0,
       created_at: '2026-01-01T00:00:00+00:00'
@@ -87,14 +87,21 @@ window.__CLONE_DATA__ = {
   ],
 
   experiences: [
-    // Contoh format jika ingin menambah pengalaman:
-    // {
-    //   id: 1,
-    //   role: 'Web Developer',
-    //   company: 'Nama Perusahaan / Sekolah',
-    //   period: '2025 - Sekarang',
-    //   description: 'Deskripsi singkat pengalaman...'
-    // }
+    // Format data pengalaman (sesuai yang dibaca aplikasi):
+    // { id, company, role, year, logo, subtitle, tag }
+    // - company : nama perusahaan / organisasi
+    // - role    : posisi / peran
+    // - year    : periode, contoh '2026 - Sekarang'
+    // - logo    : path gambar logo (opsional)
+    // - subtitle & tag : keterangan tambahan (opsional)
+    {
+      id: 1,
+      company: 'Goat Production',
+      role: 'Founder & Game Developer',
+      year: '2026 - Sekarang',
+      subtitle: 'Agensi pembuatan game edukasi dan web interaktif',
+      tag: 'Wirausaha Digital'
+    }
   ],
 
   gallery_photos: [
